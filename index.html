@@ -1,48 +1,32 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <title>Jakeo Limited – Order Biscuits Online</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Caveat:wght@600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="shortcut icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <style>
-      :root {
-        --bg: #dde2ea;
-        --paper: #f7f7f5;
-        --ink: #1d4a9c;
-        --rule: #8aa8d8;
-        --text: #18233f;
-        --red: #b3261e;
-        --ok: #1c7a4a;
-        --soft: #e7ecf5;
-        box-sizing: border-box;
-        padding-top: env(safe-area-inset-top, 0px);
-        padding-bottom: env(safe-area-inset-bottom, 0px);
-      }
-      @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) {
-          --bg: #0e1424;
-          --paper: #17203a;
-          --ink: #8fb3ff;
-          --rule: #35508b;
-          --text: #e5eaf8;
-          --red: #ff8a80;
-          --ok: #66d19a;
-          --soft: #212c49;
-        }
-      }
-      :root[data-theme="dark"] {
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Jakeo Limited – Order Biscuits Online</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10 10 120 120'%3E%3Crect x='10' y='10' width='120' height='120' rx='12' fill='%230B2545'/%3E%3Crect x='19' y='19' width='102' height='102' rx='4' fill='none' stroke='%235B8BD0' stroke-width='3'/%3E%3Cpath d='M52 42 H100' stroke='%23FFFFFF' stroke-width='12' stroke-linecap='butt' fill='none'/%3E%3Cpath d='M76 42 V82 A22 22 0 0 1 54 104 A22 22 0 0 1 38 97' stroke='%23FFFFFF' stroke-width='12' stroke-linecap='butt' stroke-linejoin='miter' fill='none'/%3E%3C/svg%3E" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Caveat:wght@600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #dde2ea;
+      --paper: #f7f7f5;
+      --ink: #1d4a9c;
+      --rule: #8aa8d8;
+      --text: #18233f;
+      --red: #b3261e;
+      --ok: #1c7a4a;
+      --soft: #e7ecf5;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
         --bg: #0e1424;
         --paper: #17203a;
         --ink: #8fb3ff;
@@ -52,1564 +36,1647 @@
         --ok: #66d19a;
         --soft: #212c49;
       }
-      * {
-        box-sizing: inherit;
-      }
-      html {
-        scroll-padding-top: env(safe-area-inset-top, 0px);
-      }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--text);
-        font-family: Archivo, "Segoe UI", Arial, sans-serif;
-        line-height: 1.4;
-      }
-      main {
-        max-width: 820px;
-        margin: 0 auto;
-        padding: 12px;
-      }
-      .sheet {
-        background: var(--paper);
-        border: 2px solid var(--ink);
-        padding: clamp(12px, 3vw, 24px);
-      }
-      .brand {
-        font-weight: 900;
-        color: var(--ink);
-        font-size: clamp(34px, 10vw, 72px);
-        line-height: 1;
-        text-align: center;
-        margin: 4px 0 8px;
-        letter-spacing: 1px;
-      }
-      .tagline {
-        text-align: center;
-        font-size: 13px;
-        max-width: 560px;
-        margin: 0 auto 14px;
-      }
-      .offices {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 10px 24px;
-        font-size: 13px;
-        margin-bottom: 14px;
-      }
-      .offices b {
-        color: var(--ink);
-        display: block;
-      }
-      .tag {
-        display: block;
-        width: max-content;
-        max-width: 100%;
-        margin: 0 auto 6px;
-        border: 2px solid var(--ink);
-        color: var(--ink);
-        font-weight: 800;
-        padding: 4px 14px;
-      }
-      .lead {
-        text-align: center;
-        font-size: 14px;
-        margin: 0 0 16px;
-      }
-      .tablewrap {
-        border: 2px solid var(--ink);
-      }
-      .head,
-      .row {
-        display: grid;
-        grid-template-columns: 1fr 110px 130px 110px;
-        align-items: center;
-        gap: 6px;
-        padding: 6px 8px;
-      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0e1424;
+      --paper: #17203a;
+      --ink: #8fb3ff;
+      --rule: #35508b;
+      --text: #e5eaf8;
+      --red: #ff8a80;
+      --ok: #66d19a;
+      --soft: #212c49;
+    }
+
+    * {
+      box-sizing: inherit;
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Archivo, "Segoe UI", Arial, sans-serif;
+      line-height: 1.4;
+    }
+
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    .sheet {
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      padding: clamp(12px, 3vw, 24px);
+    }
+
+    .brand {
+      text-align: center;
+      margin: 4px 0 10px;
+    }
+
+    .brand svg {
+      display: block;
+      width: min(100%, 430px);
+      height: auto;
+      margin: 0 auto;
+    }
+
+    .tagline {
+      text-align: center;
+      font-size: 13px;
+      max-width: 560px;
+      margin: 0 auto 14px;
+    }
+
+    .offices {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px 24px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .offices b {
+      color: var(--ink);
+      display: block;
+    }
+
+    .tag {
+      display: block;
+      width: max-content;
+      max-width: 100%;
+      margin: 0 auto 6px;
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      font-weight: 800;
+      padding: 4px 14px;
+    }
+
+    .lead {
+      text-align: center;
+      font-size: 14px;
+      margin: 0 0 16px;
+    }
+
+    .tablewrap {
+      border: 2px solid var(--ink);
+    }
+
+    .head,
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 110px 130px 110px;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+    }
+
+    .head {
+      background: var(--ink);
+      color: var(--paper);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .row {
+      border-top: 1px solid var(--rule);
+    }
+
+    .row .nm {
+      font-weight: 600;
+    }
+
+    .row .nm small {
+      display: block;
+      font-weight: 400;
+      opacity: 0.75;
+    }
+
+    .row .rt {
+      text-align: right;
+      font-family: Caveat, cursive;
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .row .am {
+      text-align: right;
+      font-family: Caveat, cursive;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .head .r {
+      text-align: right;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .step button {
+      width: 30px;
+      height: 34px;
+      border: 1px solid var(--ink);
+      background: var(--soft);
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+
+    .step input {
+      width: 46px;
+      height: 34px;
+      text-align: center;
+      font: inherit;
+      font-weight: 700;
+      color: var(--text);
+      background: transparent;
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      -moz-appearance: textfield;
+    }
+
+    .step input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+    }
+
+    @media (max-width: 560px) {
       .head {
-        background: var(--ink);
-        color: var(--paper);
-        font-weight: 700;
-        font-size: 13px;
+        display: none;
       }
+
       .row {
-        border-top: 1px solid var(--rule);
+        grid-template-columns: 1fr auto;
+        grid-template-areas: "n n" "r s" "a a";
+        padding: 10px;
       }
+
       .row .nm {
-        font-weight: 600;
+        grid-area: n;
       }
-      .row .nm small {
-        display: block;
-        font-weight: 400;
-        opacity: 0.75;
-      }
+
       .row .rt {
-        text-align: right;
-        font-family: Caveat, cursive;
-        font-size: 21px;
-        font-weight: 700;
-      }
-      .row .am {
-        text-align: right;
-        font-family: Caveat, cursive;
-        font-size: 22px;
-        font-weight: 700;
-        color: var(--ink);
-      }
-      .head .r {
-        text-align: right;
-      }
-      .step {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 2px;
-      }
-      .step button {
-        width: 30px;
-        height: 34px;
-        border: 1px solid var(--ink);
-        background: var(--soft);
-        color: var(--ink);
+        grid-area: r;
+        text-align: left;
         font-size: 18px;
-        font-weight: 700;
-        cursor: pointer;
-        border-radius: 3px;
       }
-      .step input {
-        width: 46px;
-        height: 34px;
-        text-align: center;
-        font: inherit;
-        font-weight: 700;
-        color: var(--text);
-        background: transparent;
-        border: 1px solid var(--rule);
-        border-radius: 3px;
-        -moz-appearance: textfield;
+
+      .row .step {
+        grid-area: s;
+        justify-self: end;
       }
-      .step input::-webkit-inner-spin-button {
-        -webkit-appearance: none;
+
+      .row .am {
+        grid-area: a;
+        text-align: right;
       }
-      @media (max-width: 560px) {
-        .head {
-          display: none;
-        }
-        .row {
-          grid-template-columns: 1fr auto;
-          grid-template-areas: "n n" "r s" "a a";
-          padding: 10px;
-        }
-        .row .nm {
-          grid-area: n;
-        }
-        .row .rt {
-          grid-area: r;
-          text-align: left;
-          font-size: 18px;
-        }
-        .row .step {
-          grid-area: s;
-          justify-self: end;
-        }
-        .row .am {
-          grid-area: a;
-          text-align: right;
-        }
-        .row .rt::before {
-          content: "₦";
-        }
+
+      .row .rt::before {
+        content: "₦";
       }
+    }
+
+    .totals {
+      display: grid;
+      grid-template-columns: 1fr minmax(200px, 260px);
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    @media (max-width: 560px) {
       .totals {
-        display: grid;
-        grid-template-columns: 1fr minmax(200px, 260px);
-        gap: 14px;
-        margin: 14px 0;
+        grid-template-columns: 1fr;
       }
-      @media (max-width: 560px) {
-        .totals {
-          grid-template-columns: 1fr;
-        }
+    }
+
+    .words {
+      font-family: Caveat, cursive;
+      font-size: 21px;
+      font-weight: 700;
+      min-height: 30px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .lbl {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .tot div {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--rule);
+      padding: 4px 0;
+    }
+
+    .tot .g {
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--ink);
+    }
+
+    .fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px 18px;
+      margin: 16px 0;
+    }
+
+    .fields label {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .fields input,
+    .fields select,
+    .fields textarea {
+      font-family: Caveat, "Segoe Print", cursive;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--rule);
+      padding: 3px 2px;
+      min-width: 0;
+      resize: vertical;
+    }
+
+    .fields .wide {
+      grid-column: 1/-1;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus,
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .b {
+      font: inherit;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      border: 2px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+      padding: 11px 18px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .b.alt {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .b[aria-disabled="true"] {
+      opacity: 0.5;
+    }
+
+    .msg {
+      min-height: 22px;
+      font-size: 14px;
+      margin: 10px 0 0;
+    }
+
+    .msg.bad {
+      color: var(--red);
+    }
+
+    .msg.good {
+      color: var(--ok);
+    }
+
+    .pick {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .pick-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 6px;
+      padding: 10px 12px;
+      font: inherit;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--soft);
+      border: 2px solid var(--ink);
+      border-radius: 3px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .pick-btn::after {
+      content: "▾";
+      font-size: 16px;
+      line-height: 1;
+      transition: transform 0.15s ease;
+    }
+
+    .pick-btn[aria-expanded="true"]::after {
+      transform: rotate(180deg);
+    }
+
+    .pick-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      margin-top: 4px;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 3px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .pick-menu[hidden] {
+      display: none;
+    }
+
+    .pick-search-wrap {
+      padding: 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .pick-search {
+      width: 100%;
+      font: inherit;
+      font-size: 14px;
+      padding: 7px 10px;
+      color: var(--text);
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+    }
+
+    .pick-list {
+      max-height: 250px;
+      overflow-y: auto;
+    }
+
+    .pick-opt {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      font: inherit;
+      font-weight: 600;
+      color: var(--text);
+      background: transparent;
+      border: 0;
+      border-top: 1px solid var(--rule);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .pick-opt:first-child {
+      border-top: 0;
+    }
+
+    .pick-opt:hover {
+      background: var(--soft);
+    }
+
+    .pick-opt[hidden] {
+      display: none;
+    }
+
+    .pick-opt .po-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pick-opt .po-box {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--ink);
+      border-radius: 3px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--paper);
+      background: transparent;
+    }
+
+    .pick-opt[aria-pressed="true"] {
+      background: var(--soft);
+    }
+
+    .pick-opt[aria-pressed="true"] .po-box {
+      background: var(--ink);
+    }
+
+    .pick-opt[aria-pressed="true"] .po-box::before {
+      content: "✓";
+    }
+
+    .pick-opt small {
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .pick-empty {
+      padding: 12px;
+      text-align: center;
+      font-size: 13px;
+      opacity: 0.75;
+    }
+
+    .pick-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-top: 1px solid var(--rule);
+      background: var(--soft);
+      font-size: 13px;
+    }
+
+    .pick-done {
+      font: inherit;
+      font-weight: 700;
+      padding: 5px 12px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .row[hidden],
+    #empty[hidden] {
+      display: none;
+    }
+
+    .lk {
+      font: inherit;
+      font-size: 12px;
+      background: none;
+      border: 0;
+      color: var(--red);
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    #empty {
+      padding: 16px 10px;
+      text-align: center;
+      font-size: 14px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .fine {
+      font-size: 12.5px;
+      margin: 16px 0 0;
+      color: var(--ink);
+    }
+
+    .foot {
+      text-align: center;
+      font-size: 13px;
+      margin: 16px 0 4px;
+    }
+
+    #printArea {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #000;
       }
-      .words {
-        font-family: Caveat, cursive;
-        font-size: 21px;
-        font-weight: 700;
-        min-height: 30px;
-        border-bottom: 1px solid var(--rule);
-      }
-      .lbl {
-        font-size: 13px;
-        font-weight: 600;
-        color: var(--ink);
-      }
-      .tot div {
-        display: flex;
-        justify-content: space-between;
-        gap: 10px;
-        border-bottom: 1px solid var(--rule);
-        padding: 4px 0;
-      }
-      .tot .g {
-        font-weight: 800;
-        font-size: 20px;
-        color: var(--ink);
-      }
-      .fields {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 12px 18px;
-        margin: 16px 0;
-      }
-      .fields label {
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-        font-size: 13px;
-        font-weight: 600;
-        color: var(--ink);
-      }
-      .fields input,
-      .fields select,
-      .fields textarea {
-        font-family: Caveat, "Segoe Print", cursive;
-        font-size: 22px;
-        font-weight: 700;
-        color: var(--text);
-        background: transparent;
-        border: 0;
-        border-bottom: 1px solid var(--rule);
-        padding: 3px 2px;
-        min-width: 0;
-        resize: vertical;
-      }
-      .fields .wide {
-        grid-column: 1/-1;
-      }
-      input:focus,
-      select:focus,
-      textarea:focus,
-      button:focus-visible,
-      a:focus-visible {
-        outline: 2px solid var(--ink);
-        outline-offset: 2px;
-      }
-      .actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 6px;
-      }
-      .b {
-        font: inherit;
-        font-weight: 700;
-        text-decoration: none;
-        display: inline-block;
-        border: 2px solid var(--ink);
-        background: var(--ink);
-        color: var(--paper);
-        padding: 11px 18px;
-        border-radius: 3px;
-        cursor: pointer;
-      }
-      .b.alt {
-        background: transparent;
-        color: var(--ink);
-      }
-      .b[aria-disabled="true"] {
-        opacity: 0.5;
-      }
-      .msg {
-        min-height: 22px;
-        font-size: 14px;
-        margin: 10px 0 0;
-      }
-      .msg.bad {
-        color: var(--red);
-      }
-      .msg.good {
-        color: var(--ok);
-      }
-      .pick {
-        position: relative;
-        margin-bottom: 16px;
-      }
-      .pick-btn {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        margin-top: 6px;
-        padding: 10px 12px;
-        font: inherit;
-        font-weight: 700;
-        color: var(--ink);
-        background: var(--soft);
-        border: 2px solid var(--ink);
-        border-radius: 3px;
-        cursor: pointer;
-        text-align: left;
-      }
-      .pick-btn::after {
-        content: "▾";
-        font-size: 16px;
-        line-height: 1;
-        transition: transform 0.15s ease;
-      }
-      .pick-btn[aria-expanded="true"]::after {
-        transform: rotate(180deg);
-      }
-      .pick-menu {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        z-index: 20;
-        margin-top: 4px;
-        background: var(--paper);
-        border: 2px solid var(--ink);
-        border-radius: 3px;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
-      }
-      .pick-menu[hidden] {
+
+      main {
         display: none;
       }
-      .pick-search-wrap {
-        padding: 8px;
-        border-bottom: 1px solid var(--rule);
-      }
-      .pick-search {
-        width: 100%;
-        font: inherit;
-        font-size: 14px;
-        padding: 7px 10px;
-        color: var(--text);
-        background: var(--paper);
-        border: 1px solid var(--rule);
-        border-radius: 3px;
-      }
-      .pick-list {
-        max-height: 250px;
-        overflow-y: auto;
-      }
-      .pick-opt {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        padding: 9px 12px;
-        font: inherit;
-        font-weight: 600;
-        color: var(--text);
-        background: transparent;
-        border: 0;
-        border-top: 1px solid var(--rule);
-        cursor: pointer;
-        text-align: left;
-      }
-      .pick-opt:first-child {
-        border-top: 0;
-      }
-      .pick-opt:hover {
-        background: var(--soft);
-      }
-      .pick-opt[hidden] {
-        display: none;
-      }
-      .pick-opt .po-name {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-      .pick-opt .po-box {
-        width: 18px;
-        height: 18px;
-        flex: 0 0 18px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        border: 2px solid var(--ink);
-        border-radius: 3px;
-        font-size: 13px;
-        font-weight: 800;
-        color: var(--paper);
-        background: transparent;
-      }
-      .pick-opt[aria-pressed="true"] {
-        background: var(--soft);
-      }
-      .pick-opt[aria-pressed="true"] .po-box {
-        background: var(--ink);
-      }
-      .pick-opt[aria-pressed="true"] .po-box::before {
-        content: "✓";
-      }
-      .pick-opt small {
-        font-weight: 600;
-        color: var(--ink);
-        white-space: nowrap;
-      }
-      .pick-empty {
-        padding: 12px;
-        text-align: center;
-        font-size: 13px;
-        opacity: 0.75;
-      }
-      .pick-foot {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        padding: 8px 10px;
-        border-top: 1px solid var(--rule);
-        background: var(--soft);
-        font-size: 13px;
-      }
-      .pick-done {
-        font: inherit;
-        font-weight: 700;
-        padding: 5px 12px;
-        border: 1px solid var(--ink);
-        background: var(--ink);
-        color: var(--paper);
-        border-radius: 3px;
-        cursor: pointer;
-      }
-      .row[hidden],
-      #empty[hidden] {
-        display: none;
-      }
-      .lk {
-        font: inherit;
-        font-size: 12px;
-        background: none;
-        border: 0;
-        color: var(--red);
-        text-decoration: underline;
-        cursor: pointer;
-        padding: 0;
-      }
-      #empty {
-        padding: 16px 10px;
-        text-align: center;
-        font-size: 14px;
-        border-top: 1px solid var(--rule);
-      }
-      .fine {
-        font-size: 12.5px;
-        margin: 16px 0 0;
-        color: var(--ink);
-      }
-      .foot {
-        text-align: center;
-        font-size: 13px;
-        margin: 16px 0 4px;
-      }
+
       #printArea {
-        display: none;
+        display: block;
+        padding: 10mm;
+        color: #000;
+        font-family: Arial, sans-serif;
+        font-size: 12px;
       }
-      @media print {
-        body {
-          background: #fff;
-          color: #000;
-        }
-        main {
-          display: none;
-        }
-        #printArea {
-          display: block;
-          padding: 10mm;
-          color: #000;
-          font-family: Arial, sans-serif;
-          font-size: 12px;
-        }
-        #printArea h1 {
-          text-align: center;
-          font-size: 36px;
-          color: #1d4a9c;
-          margin: 0;
-        }
-        #printArea table {
-          width: 100%;
-          border-collapse: collapse;
-          margin: 10px 0;
-        }
-        #printArea th {
-          background: #1d4a9c;
-          color: #fff;
-          text-align: left;
-          padding: 6px;
-        }
-        #printArea td {
-          border: 1px solid #1d4a9c;
-          padding: 6px;
-        }
+
+      #printArea h1 {
+        text-align: center;
+        font-size: 36px;
+        color: #1d4a9c;
+        margin: 0;
       }
-    </style>
-  </head>
-  <body>
-    <main>
-      <div class="sheet">
-        <div class="brand">JAKEO LIMITED</div>
-        <p class="tagline">
-          Distributors of all kinds of biscuits such as Sumal Biscuits, Prime
-          Bisco, Ok Foods, Parle and Niger Biscuit. Wines and all kinds of
-          provisions.
-        </p>
-        <div class="offices">
-          <div>
-            <b>HEAD OFFICE</b># 48 Douglas/Rotobi Street<br />Owerri, Imo
-            State.<br />Tel: 08036223908
-          </div>
-          <div style="text-align: right">
-            <b>BRANCH OFFICE</b>No 57 Royce Road,<br />Owerri, Imo State.<br />Tel:
-            08129200293
-          </div>
-        </div>
-        <span class="tag">CASH/CREDIT SALES INVOICE</span>
-        <p class="lead">
-          Choose the goods you want. They are added to your invoice, then you
-          set how many cartons of each (0 to 200) and get your invoice as a PDF.
-        </p>
-        <div class="pick" id="pick">
-          <span class="lbl">1. Choose your goods</span>
-          <button
-            type="button"
-            class="pick-btn"
-            id="pickBtn"
-            aria-expanded="false"
-            aria-controls="pickMenu"
-          >
-            <span id="pickBtnText">Select products…</span>
-          </button>
-          <div class="pick-menu" id="pickMenu" hidden>
-            <div class="pick-search-wrap">
-              <input
-                type="search"
-                class="pick-search"
-                id="pickSearch"
-                placeholder="Search products…"
-                aria-label="Search products"
-              />
-            </div>
-            <div
-              class="pick-list"
-              id="pickList"
-              role="group"
-              aria-label="Available products"
-            ></div>
-            <div class="pick-empty" id="pickEmpty" hidden>
-              No matching products
-            </div>
-            <div class="pick-foot">
-              <span id="pickCount">0 selected</span>
-              <button type="button" class="pick-done" id="pickDone">Done</button>
-            </div>
-          </div>
-        </div>
-        <span class="lbl" style="display: block; margin-bottom: 6px"
-          >2. Set the number of cartons on your invoice</span
-        >
 
-        <div class="tablewrap" id="list" role="group" aria-label="Products">
-          <div class="head">
-            <span>Description of goods</span
-            ><span style="text-align: center">Qty (0–100)</span
-            ><span class="r">Rate (₦)</span><span class="r">Amount (₦)</span>
-          </div>
-          <div id="empty">
-            Your invoice is empty. Choose goods above to add them here.
-          </div>
-        </div>
+      #printArea table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 10px 0;
+      }
 
-        <div class="totals">
-          <div>
-            <span class="lbl">Amount in words</span>
-            <div class="words" id="words"></div>
-          </div>
-          <div class="tot">
-            <div class="g"><span>Total ₦</span><span id="total">0</span></div>
-            <div><span>Adv. ₦</span><span>0</span></div>
-            <div class="g"><span>Bal. ₦</span><span id="bal">0</span></div>
-          </div>
-        </div>
+      #printArea th {
+        background: #1d4a9c;
+        color: #fff;
+        text-align: left;
+        padding: 6px;
+      }
 
-        <div class="fields">
-          <label>Your name<input id="name" autocomplete="name" /></label>
-          <label
-            >Phone number<input
-              id="phone"
-              type="tel"
-              inputmode="tel"
-              autocomplete="tel"
-          /></label>
-          <p class="wide lbl" style="margin: 10">
-            Please confirm goods are received in good condition, There will be
-            <strong>NO REFUND</strong> after Purchase. Thank you.
-          </p>
-          <label
-            >Payment<select id="pay">
-              <option>Cash</option>
-              <option>Credit</option>
-            </select></label
-          >
-        </div>
+      #printArea td {
+        border: 1px solid #1d4a9c;
+        padding: 6px;
+      }
+    }
+  </style>
+</head>
 
-        <div class="actions">
-          <button class="b" id="pdf" type="button">Get PDF invoice</button>
-          <button class="b alt" id="sendpic" type="button">
-            Send invoice picture on WhatsApp
-          </button>
-          <button class="b alt" id="reset" type="button">
-            Start a new order
-          </button>
-        </div>
-        <p class="msg" id="msg" role="alert"></p>
-        <p id="waRow" hidden>
-          <a class="b" id="wa" href="#" target="_blank" rel="noopener"
-            >Open Jakeo’s WhatsApp chat</a
-          >
-        </p>
-        <img
-          id="pic"
-          alt="Your invoice picture"
-          hidden
-          style="max-width: 100%; border: 1px solid var(--rule)"
-        />
-        <p class="fine">
-          Prices are per carton. Orders are picked up at the store. Jakeo
-          Limited confirms stock and credit terms before your goods are
-          released. Order no. <span id="ono"></span>
-        </p>
-        <p class="foot">Thanks for your patronage.</p>
+<body>
+  <main>
+    <div class="sheet">
+      <div class="brand">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 140" role="img" aria-label="JAKEO LIMITED logo">
+          <title>JAKEO LIMITED</title>
+          <rect width="430" height="140" rx="6" fill="#FFFFFF" />
+          <!-- Mark -->
+          <rect x="10" y="10" width="120" height="120" rx="4" fill="#0B2545" />
+          <rect x="19" y="19" width="102" height="102" rx="1" fill="none" stroke="#5B8BD0" stroke-width="1.5" />
+          <path d="M52 42 H100" stroke="#FFFFFF" stroke-width="12" stroke-linecap="butt" fill="none" />
+          <path d="M76 42 V82 A22 22 0 0 1 54 104 A22 22 0 0 1 38 97" stroke="#FFFFFF" stroke-width="12"
+            stroke-linecap="butt" stroke-linejoin="miter" fill="none" />
+          <!-- Wordmark -->
+          <text x="156" y="82" font-family="Georgia, 'Times New Roman', serif" font-size="54" font-weight="700"
+            letter-spacing="6" fill="#0B2545">JAKEO</text>
+          <rect x="158" y="94" width="244" height="1.5" fill="#2F5D9B" />
+          <text x="158" y="122" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="400"
+            letter-spacing="14" fill="#2F5D9B">LIMITED</text>
+        </svg>
       </div>
-    </main>
-    <div id="printArea"></div>
+      <p class="tagline">
+        Distributors of all kinds of biscuits such as Sumal Biscuits, Prime
+        Bisco, Ok Foods, Parle and Niger Biscuit. Wines and all kinds of
+        provisions.
+      </p>
+      <div class="offices">
+        <div>
+          <b>HEAD OFFICE</b># 48 Douglas/Rotobi Street<br />Owerri, Imo
+          State.<br />Tel: 08036223908
+        </div>
+        <div style="text-align: right">
+          <b>BRANCH OFFICE</b>No 57 Royce Road,<br />Owerri, Imo State.<br />Tel:
+          08129200293
+        </div>
+      </div>
+      <span class="tag">CASH/CREDIT SALES INVOICE</span>
+      <p class="lead">
+        Choose the goods you want. They are added to your invoice, then you
+        set how many cartons of each (0 to 200) and get your invoice as a PDF.
+      </p>
+      <div class="pick" id="pick">
+        <span class="lbl">1. Choose your goods</span>
+        <button type="button" class="pick-btn" id="pickBtn" aria-expanded="false" aria-controls="pickMenu">
+          <span id="pickBtnText">Select products…</span>
+        </button>
+        <div class="pick-menu" id="pickMenu" hidden>
+          <div class="pick-search-wrap">
+            <input type="search" class="pick-search" id="pickSearch" placeholder="Search products…"
+              aria-label="Search products" />
+          </div>
+          <div class="pick-list" id="pickList" role="group" aria-label="Available products"></div>
+          <div class="pick-empty" id="pickEmpty" hidden>
+            No matching products
+          </div>
+          <div class="pick-foot">
+            <span id="pickCount">0 selected</span>
+            <button type="button" class="pick-done" id="pickDone">Done</button>
+          </div>
+        </div>
+      </div>
+      <span class="lbl" style="display: block; margin-bottom: 6px">2. Set the number of cartons on your invoice</span>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script>
-      (function () {
-        /* ===== Shop settings: edit these ===== */
-        var SHOP = {
-          whatsapp: "2348036223908",
-          head: [
-            "# 48 Douglas/Rotobi Street",
-            "Owerri, Imo State.",
-            "Tel: 08036223908",
-          ],
-          branch: [
-            "No 57 Royce Road,",
-            "Owerri, Imo State.",
-            "Tel: 08129200293",
-          ],
-        };
-        var PRODUCTS = [
-          { n: "Sumal Biscuit", r: 6000 },
-          { n: "Prime Bisco", r: 6000 },
-          { n: "Ok Foods Biscuit", r: 6000 },
-          { n: "Parle", r: 6000 },
-          { n: "Niger Biscuit", r: 6000 },
-          { n: "Butter Snack", r: 6450 },
-          { n: "Malto", r: 2000 },
-          { n: "Top 36", r: 3050 },
-          { n: "Munchkins", r: 9300 },
-        ];
-        var MAXQ = 200;
-        /* ===================================== */
-        var $ = function (id) {
-          return document.getElementById(id);
-        };
-        var qty = PRODUCTS.map(function () {
-          return 0;
+      <div class="tablewrap" id="list" role="group" aria-label="Products">
+        <div class="head">
+          <span>Description of goods</span><span style="text-align: center">Qty (0–100)</span><span class="r">Rate
+            (₦)</span><span class="r">Amount (₦)</span>
+        </div>
+        <div id="empty">
+          Your invoice is empty. Choose goods above to add them here.
+        </div>
+      </div>
+
+      <div class="totals">
+        <div>
+          <span class="lbl">Amount in words</span>
+          <div class="words" id="words"></div>
+        </div>
+        <div class="tot">
+          <div class="g"><span>Total ₦</span><span id="total">0</span></div>
+          <div><span>Adv. ₦</span><span>0</span></div>
+          <div class="g"><span>Bal. ₦</span><span id="bal">0</span></div>
+        </div>
+      </div>
+
+      <div class="fields">
+        <label>Your name<input id="name" autocomplete="name" /></label>
+        <label>Phone number<input id="phone" type="tel" inputmode="tel" autocomplete="tel" /></label>
+        <p class="wide lbl" style="margin: 10">
+          Please confirm goods are received in good condition, There will be
+          <strong>NO REFUND</strong> after Purchase. Thank you.
+        </p>
+        <label>Payment<select id="pay">
+            <option>Cash</option>
+            <option>Credit</option>
+          </select></label>
+      </div>
+
+      <div class="actions">
+        <button class="b" id="pdf" type="button">Get PDF invoice</button>
+        <button class="b alt" id="sendpic" type="button">
+          Send invoice picture on WhatsApp
+        </button>
+        <button class="b alt" id="reset" type="button">
+          Start a new order
+        </button>
+      </div>
+      <p class="msg" id="msg" role="alert"></p>
+      <p id="waRow" hidden>
+        <a class="b" id="wa" href="#" target="_blank" rel="noopener">Open Jakeo’s WhatsApp chat</a>
+      </p>
+      <img id="pic" alt="Your invoice picture" hidden style="max-width: 100%; border: 1px solid var(--rule)" />
+      <p class="fine">
+        Prices are per carton. Orders are picked up at the store. Jakeo
+        Limited confirms stock and credit terms before your goods are
+        released. Order no. <span id="ono"></span>
+      </p>
+      <p class="foot">Thanks for your patronage.</p>
+    </div>
+  </main>
+  <div id="printArea"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    (function () {
+      /* ===== Shop settings: edit these ===== */
+      var SHOP = {
+        whatsapp: "2348036223908",
+        head: [
+          "# 48 Douglas/Rotobi Street",
+          "Owerri, Imo State.",
+          "Tel: 08036223908",
+        ],
+        branch: [
+          "No 57 Royce Road,",
+          "Owerri, Imo State.",
+          "Tel: 08129200293",
+        ],
+      };
+      var PRODUCTS = [
+        { n: "Sumal Biscuit", r: 6000 },
+        { n: "Prime Bisco", r: 6000 },
+        { n: "Ok Foods Biscuit", r: 6000 },
+        { n: "Parle", r: 6000 },
+        { n: "Niger Biscuit", r: 6000 },
+        { n: "Butter Snack", r: 6450 },
+        { n: "Malto", r: 2000 },
+        { n: "Top 36", r: 3050 },
+        { n: "Munchkins", r: 9300 },
+      ];
+      var MAXQ = 200;
+      /* ===================================== */
+      var $ = function (id) {
+        return document.getElementById(id);
+      };
+      var qty = PRODUCTS.map(function () {
+        return 0;
+      });
+      var orderNo = "";
+      var naira = function (n) {
+        return Number(n || 0).toLocaleString("en-NG", {
+          maximumFractionDigits: 2,
         });
-        var orderNo = "";
-        var naira = function (n) {
-          return Number(n || 0).toLocaleString("en-NG", {
-            maximumFractionDigits: 2,
-          });
-        };
-        var esc = function (s) {
-          return String(s).replace(/[&<>"]/g, function (c) {
-            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
-          });
-        };
-
-        var ONES = [
-          "",
-          "One",
-          "Two",
-          "Three",
-          "Four",
-          "Five",
-          "Six",
-          "Seven",
-          "Eight",
-          "Nine",
-          "Ten",
-          "Eleven",
-          "Twelve",
-          "Thirteen",
-          "Fourteen",
-          "Fifteen",
-          "Sixteen",
-          "Seventeen",
-          "Eighteen",
-          "Nineteen",
-        ];
-        var TENS = [
-          "",
-          "",
-          "Twenty",
-          "Thirty",
-          "Forty",
-          "Fifty",
-          "Sixty",
-          "Seventy",
-          "Eighty",
-          "Ninety",
-        ];
-        function u1000(n) {
-          var s = "";
-          if (n >= 100) {
-            s += ONES[Math.floor(n / 100)] + " Hundred";
-            n %= 100;
-            if (n) s += " and ";
-          }
-          if (n >= 20) {
-            s += TENS[Math.floor(n / 10)];
-            if (n % 10) s += "-" + ONES[n % 10];
-          } else if (n) s += ONES[n];
-          return s;
-        }
-        function words(n) {
-          n = Math.floor(n);
-          if (n <= 0) return "";
-          var p = [];
-          [
-            [1e6, "Million"],
-            [1e3, "Thousand"],
-          ].forEach(function (x) {
-            if (n >= x[0]) {
-              p.push(u1000(Math.floor(n / x[0])) + " " + x[1]);
-              n %= x[0];
-            }
-          });
-          if (n > 0) p.push((p.length && n < 100 ? "and " : "") + u1000(n));
-          return p.join(", ");
-        }
-        function nairaWords(v) {
-          var w = words(v);
-          return w ? w + " Naira only" : "";
-        }
-
-        function newOrderNo() {
-          var d = new Date();
-          return (
-            "JKO-" +
-            String(d.getFullYear()).slice(2) +
-            String(d.getMonth() + 1).padStart(2, "0") +
-            String(d.getDate()).padStart(2, "0") +
-            "-" +
-            String(Math.floor(1000 + Math.random() * 9000))
-          );
-        }
-        function dateStr() {
-          var d = new Date();
-          return (
-            String(d.getDate()).padStart(2, "0") +
-            "/" +
-            String(d.getMonth() + 1).padStart(2, "0") +
-            "/" +
-            d.getFullYear()
-          );
-        }
-
-        /* ----- product rows ----- */
-        var rowEls = [],
-          opts = [],
-          sel = PRODUCTS.map(function () {
-            return false;
-          });
-        PRODUCTS.forEach(function (p, i) {
-          var r = document.createElement("div");
-          r.className = "row";
-          r.hidden = true;
-          r.innerHTML =
-            '<div class="nm">' +
-            esc(p.n) +
-            '<small>per carton · <button type="button" class="lk">Remove</button></small></div>' +
-            '<div class="step"><button type="button" aria-label="Fewer ' +
-            esc(p.n) +
-            '">−</button><input type="number" min="0" max="' +
-            MAXQ +
-            '" step="1" inputmode="numeric" value="0" aria-label="Quantity of ' +
-            esc(p.n) +
-            ", 0 to " +
-            MAXQ +
-            '"><button type="button" aria-label="More ' +
-            esc(p.n) +
-            '">+</button></div>' +
-            '<div class="rt">' +
-            naira(p.r) +
-            '</div><div class="am">0</div>';
-          var inp = r.querySelector("input"),
-            bs = r.querySelectorAll(".step button");
-          r.querySelector(".lk").addEventListener("click", function () {
-            toggle(i, false);
-          });
-          function set(v) {
-            v = Math.floor(Number(v));
-            if (!isFinite(v) || v < 0) v = 0;
-            if (v > MAXQ) {
-              v = MAXQ;
-              msg(
-                "The most you can order of one item is " +
-                  MAXQ +
-                  " cartons. Contact us for more.",
-                "bad",
-              );
-            } else if ($("msg").textContent.indexOf("most you can") === 0)
-              msg("");
-            qty[i] = v;
-            inp.value = v;
-            calc();
-          }
-          inp.addEventListener("input", function () {
-            if (inp.value !== "") set(inp.value);
-          });
-          inp.addEventListener("blur", function () {
-            set(inp.value);
-          });
-          bs[0].addEventListener("click", function () {
-            set(qty[i] - 1);
-          });
-          bs[1].addEventListener("click", function () {
-            set(qty[i] + 1);
-          });
-          $("list").appendChild(r);
-          rowEls.push(r);
+      };
+      var esc = function (s) {
+        return String(s).replace(/[&<>"]/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
         });
+      };
 
-        function updatePickLabel() {
-          var count = sel.filter(Boolean).length;
-          $("pickCount").textContent = count + " selected";
-          $("pickBtnText").textContent = count
-            ? count + (count === 1 ? " product selected" : " products selected")
-            : "Select products…";
+      var ONES = [
+        "",
+        "One",
+        "Two",
+        "Three",
+        "Four",
+        "Five",
+        "Six",
+        "Seven",
+        "Eight",
+        "Nine",
+        "Ten",
+        "Eleven",
+        "Twelve",
+        "Thirteen",
+        "Fourteen",
+        "Fifteen",
+        "Sixteen",
+        "Seventeen",
+        "Eighteen",
+        "Nineteen",
+      ];
+      var TENS = [
+        "",
+        "",
+        "Twenty",
+        "Thirty",
+        "Forty",
+        "Fifty",
+        "Sixty",
+        "Seventy",
+        "Eighty",
+        "Ninety",
+      ];
+      function u1000(n) {
+        var s = "";
+        if (n >= 100) {
+          s += ONES[Math.floor(n / 100)] + " Hundred";
+          n %= 100;
+          if (n) s += " and ";
         }
-        function openPicker(open) {
-          $("pickMenu").hidden = !open;
-          $("pickBtn").setAttribute("aria-expanded", open ? "true" : "false");
-          if (open) $("pickSearch").focus();
-        }
-        function filterPicker() {
-          var q = $("pickSearch").value.trim().toLowerCase(),
-            shown = 0;
-          PRODUCTS.forEach(function (p, i) {
-            var match = !q || p.n.toLowerCase().indexOf(q) !== -1;
-            opts[i].hidden = !match;
-            if (match) shown++;
-          });
-          $("pickEmpty").hidden = shown > 0;
-        }
-        function toggle(i, on) {
-          sel[i] = on;
-          qty[i] = on ? 1 : 0;
-          rowEls[i].hidden = !on;
-          rowEls[i].querySelector("input").value = qty[i];
-          opts[i].setAttribute("aria-pressed", on ? "true" : "false");
-          $("empty").hidden = sel.some(Boolean);
-          updatePickLabel();
-          if (on) msg("");
+        if (n >= 20) {
+          s += TENS[Math.floor(n / 10)];
+          if (n % 10) s += "-" + ONES[n % 10];
+        } else if (n) s += ONES[n];
+        return s;
+      }
+      function words(n) {
+        n = Math.floor(n);
+        if (n <= 0) return "";
+        var p = [];
+        [
+          [1e6, "Million"],
+          [1e3, "Thousand"],
+        ].forEach(function (x) {
+          if (n >= x[0]) {
+            p.push(u1000(Math.floor(n / x[0])) + " " + x[1]);
+            n %= x[0];
+          }
+        });
+        if (n > 0) p.push((p.length && n < 100 ? "and " : "") + u1000(n));
+        return p.join(", ");
+      }
+      function nairaWords(v) {
+        var w = words(v);
+        return w ? w + " Naira only" : "";
+      }
+
+      function newOrderNo() {
+        var d = new Date();
+        return (
+          "JKO-" +
+          String(d.getFullYear()).slice(2) +
+          String(d.getMonth() + 1).padStart(2, "0") +
+          String(d.getDate()).padStart(2, "0") +
+          "-" +
+          String(Math.floor(1000 + Math.random() * 9000))
+        );
+      }
+      function dateStr() {
+        var d = new Date();
+        return (
+          String(d.getDate()).padStart(2, "0") +
+          "/" +
+          String(d.getMonth() + 1).padStart(2, "0") +
+          "/" +
+          d.getFullYear()
+        );
+      }
+
+      /* ----- product rows ----- */
+      var rowEls = [],
+        opts = [],
+        sel = PRODUCTS.map(function () {
+          return false;
+        });
+      PRODUCTS.forEach(function (p, i) {
+        var r = document.createElement("div");
+        r.className = "row";
+        r.hidden = true;
+        r.innerHTML =
+          '<div class="nm">' +
+          esc(p.n) +
+          '<small>per carton · <button type="button" class="lk">Remove</button></small></div>' +
+          '<div class="step"><button type="button" aria-label="Fewer ' +
+          esc(p.n) +
+          '">−</button><input type="number" min="0" max="' +
+          MAXQ +
+          '" step="1" inputmode="numeric" value="0" aria-label="Quantity of ' +
+          esc(p.n) +
+          ", 0 to " +
+          MAXQ +
+          '"><button type="button" aria-label="More ' +
+          esc(p.n) +
+          '">+</button></div>' +
+          '<div class="rt">' +
+          naira(p.r) +
+          '</div><div class="am">0</div>';
+        var inp = r.querySelector("input"),
+          bs = r.querySelectorAll(".step button");
+        r.querySelector(".lk").addEventListener("click", function () {
+          toggle(i, false);
+        });
+        function set(v) {
+          v = Math.floor(Number(v));
+          if (!isFinite(v) || v < 0) v = 0;
+          if (v > MAXQ) {
+            v = MAXQ;
+            msg(
+              "The most you can order of one item is " +
+              MAXQ +
+              " cartons. Contact us for more.",
+              "bad",
+            );
+          } else if ($("msg").textContent.indexOf("most you can") === 0)
+            msg("");
+          qty[i] = v;
+          inp.value = v;
           calc();
         }
+        inp.addEventListener("input", function () {
+          if (inp.value !== "") set(inp.value);
+        });
+        inp.addEventListener("blur", function () {
+          set(inp.value);
+        });
+        bs[0].addEventListener("click", function () {
+          set(qty[i] - 1);
+        });
+        bs[1].addEventListener("click", function () {
+          set(qty[i] + 1);
+        });
+        $("list").appendChild(r);
+        rowEls.push(r);
+      });
+
+      function updatePickLabel() {
+        var count = sel.filter(Boolean).length;
+        $("pickCount").textContent = count + " selected";
+        $("pickBtnText").textContent = count
+          ? count + (count === 1 ? " product selected" : " products selected")
+          : "Select products…";
+      }
+      function openPicker(open) {
+        $("pickMenu").hidden = !open;
+        $("pickBtn").setAttribute("aria-expanded", open ? "true" : "false");
+        if (open) $("pickSearch").focus();
+      }
+      function filterPicker() {
+        var q = $("pickSearch").value.trim().toLowerCase(),
+          shown = 0;
         PRODUCTS.forEach(function (p, i) {
-          var b = document.createElement("button");
-          b.type = "button";
-          b.className = "pick-opt";
-          b.setAttribute("aria-pressed", "false");
-          b.innerHTML =
-            '<span class="po-name"><span class="po-box" aria-hidden="true"></span><span>' +
-            esc(p.n) +
-            "</span></span><small>₦" +
-            naira(p.r) +
-            " / carton</small>";
-          b.addEventListener("click", function () {
-            toggle(i, !sel[i]);
-          });
-          $("pickList").appendChild(b);
-          opts.push(b);
+          var match = !q || p.n.toLowerCase().indexOf(q) !== -1;
+          opts[i].hidden = !match;
+          if (match) shown++;
         });
-        $("pickBtn").addEventListener("click", function () {
-          openPicker($("pickMenu").hidden);
+        $("pickEmpty").hidden = shown > 0;
+      }
+      function toggle(i, on) {
+        sel[i] = on;
+        qty[i] = on ? 1 : 0;
+        rowEls[i].hidden = !on;
+        rowEls[i].querySelector("input").value = qty[i];
+        opts[i].setAttribute("aria-pressed", on ? "true" : "false");
+        $("empty").hidden = sel.some(Boolean);
+        updatePickLabel();
+        if (on) msg("");
+        calc();
+      }
+      PRODUCTS.forEach(function (p, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "pick-opt";
+        b.setAttribute("aria-pressed", "false");
+        b.innerHTML =
+          '<span class="po-name"><span class="po-box" aria-hidden="true"></span><span>' +
+          esc(p.n) +
+          "</span></span><small>₦" +
+          naira(p.r) +
+          " / carton</small>";
+        b.addEventListener("click", function () {
+          toggle(i, !sel[i]);
         });
-        $("pickDone").addEventListener("click", function () {
+        $("pickList").appendChild(b);
+        opts.push(b);
+      });
+      $("pickBtn").addEventListener("click", function () {
+        openPicker($("pickMenu").hidden);
+      });
+      $("pickDone").addEventListener("click", function () {
+        openPicker(false);
+      });
+      $("pickSearch").addEventListener("input", filterPicker);
+      document.addEventListener("click", function (e) {
+        if (!$("pickMenu").hidden && !$("pick").contains(e.target)) {
           openPicker(false);
-        });
-        $("pickSearch").addEventListener("input", filterPicker);
-        document.addEventListener("click", function (e) {
-          if (!$("pickMenu").hidden && !$("pick").contains(e.target)) {
-            openPicker(false);
-          }
-        });
-        document.addEventListener("keydown", function (e) {
-          if (e.key === "Escape" && !$("pickMenu").hidden) {
-            openPicker(false);
-            $("pickBtn").focus();
-          }
-        });
-        function items() {
-          var o = [];
-          PRODUCTS.forEach(function (p, i) {
-            if (qty[i] > 0)
-              o.push({ q: qty[i], d: p.n, r: p.r, a: qty[i] * p.r });
-          });
-          return o;
         }
-        function total() {
-          return items().reduce(function (s, x) {
-            return s + x.a;
-          }, 0);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !$("pickMenu").hidden) {
+          openPicker(false);
+          $("pickBtn").focus();
         }
-        function msg(t, k) {
-          var m = $("msg");
-          m.textContent = t || "";
-          m.className = "msg" + (k ? " " + k : "");
-        }
+      });
+      function items() {
+        var o = [];
+        PRODUCTS.forEach(function (p, i) {
+          if (qty[i] > 0)
+            o.push({ q: qty[i], d: p.n, r: p.r, a: qty[i] * p.r });
+        });
+        return o;
+      }
+      function total() {
+        return items().reduce(function (s, x) {
+          return s + x.a;
+        }, 0);
+      }
+      function msg(t, k) {
+        var m = $("msg");
+        m.textContent = t || "";
+        m.className = "msg" + (k ? " " + k : "");
+      }
 
-        function calc() {
-          var t = 0;
-          PRODUCTS.forEach(function (p, i) {
-            var a = qty[i] * p.r;
-            t += a;
-            rowEls[i].querySelector(".am").textContent = a ? naira(a) : "0";
-          });
-          $("total").textContent = naira(t);
-          $("bal").textContent = naira(t);
-          $("words").textContent = nairaWords(t);
-          $("wa").setAttribute("aria-disabled", t ? "false" : "true");
-          $("wa").href = waUrl();
-        }
-        function order() {
-          return {
-            no: orderNo,
-            date: dateStr(),
-            name: $("name").value.trim(),
-            phone: $("phone").value.trim(),
-            addr: "Pick up at the store",
-            pay: $("pay").value,
-            items: items(),
-            total: total(),
-          };
-        }
-        function check(o) {
-          if (!o.items.length)
-            return "Choose at least one item and set its cartons before you continue.";
-          if (!o.name) return "Enter your name.";
-          if (!/[0-9]{7,}/.test(o.phone.replace(/\s/g, "")))
-            return "Enter a phone number we can reach you on.";
-          return "";
-        }
-        function waUrl() {
-          var o = order(),
-            L = [
-              "Hello Jakeo Limited, I would like to place an order (" +
-                o.no +
-                "):",
-              "",
-            ];
-          o.items.forEach(function (x) {
-            L.push(
-              x.q + " x " + x.d + " @ N" + naira(x.r) + " = N" + naira(x.a),
-            );
-          });
-          L.push(
+      function calc() {
+        var t = 0;
+        PRODUCTS.forEach(function (p, i) {
+          var a = qty[i] * p.r;
+          t += a;
+          rowEls[i].querySelector(".am").textContent = a ? naira(a) : "0";
+        });
+        $("total").textContent = naira(t);
+        $("bal").textContent = naira(t);
+        $("words").textContent = nairaWords(t);
+        $("wa").setAttribute("aria-disabled", t ? "false" : "true");
+        $("wa").href = waUrl();
+      }
+      function order() {
+        return {
+          no: orderNo,
+          date: dateStr(),
+          name: $("name").value.trim(),
+          phone: $("phone").value.trim(),
+          addr: "Pick up at the store",
+          pay: $("pay").value,
+          items: items(),
+          total: total(),
+        };
+      }
+      function check(o) {
+        if (!o.items.length)
+          return "Choose at least one item and set its cartons before you continue.";
+        if (!o.name) return "Enter your name.";
+        if (!/[0-9]{7,}/.test(o.phone.replace(/\s/g, "")))
+          return "Enter a phone number we can reach you on.";
+        return "";
+      }
+      function waUrl() {
+        var o = order(),
+          L = [
+            "Hello Jakeo Limited, I would like to place an order (" +
+            o.no +
+            "):",
             "",
-            "Total: N" + naira(o.total),
-            "Payment: " + o.pay,
-            "Name: " + (o.name || "-"),
-            "Phone: " + (o.phone || "-"),
-            "I will pick up at the store. My invoice picture is attached.",
+          ];
+        o.items.forEach(function (x) {
+          L.push(
+            x.q + " x " + x.d + " @ N" + naira(x.r) + " = N" + naira(x.a),
           );
-          return (
-            "https://wa.me/" +
-            SHOP.whatsapp +
-            "?text=" +
-            encodeURIComponent(L.join("\n"))
-          );
-        }
-        ["name", "phone", "pay"].forEach(function (id) {
-          $(id).addEventListener("input", calc);
-          $(id).addEventListener("change", calc);
         });
+        L.push(
+          "",
+          "Total: N" + naira(o.total),
+          "Payment: " + o.pay,
+          "Name: " + (o.name || "-"),
+          "Phone: " + (o.phone || "-"),
+          "I will pick up at the store. My invoice picture is attached.",
+        );
+        return (
+          "https://wa.me/" +
+          SHOP.whatsapp +
+          "?text=" +
+          encodeURIComponent(L.join("\n"))
+        );
+      }
+      ["name", "phone", "pay"].forEach(function (id) {
+        $(id).addEventListener("input", calc);
+        $(id).addEventListener("change", calc);
+      });
 
-        /* ----- PDF invoice (mirrors the printed Jakeo invoice book) ----- */
-        function buildPDF(o) {
-          var J = window.jspdf.jsPDF,
-            d = new J({ unit: "mm", format: "a4" }),
-            B = [29, 74, 156],
-            W = 210;
-          d.setDrawColor.apply(d, B);
-          d.setTextColor.apply(d, B);
-          d.setFont("helvetica", "bold");
-          d.setFontSize(36);
-          d.text("JAKEO LIMITED", W / 2, 24, { align: "center" });
-          d.setFontSize(8.5);
-          d.setFont("helvetica", "normal");
-          d.text(
-            "Distributors of all kinds of Biscuits such as Sumal Biscuits, Prime Bisco, Ok Foods, Parle, Niger Biscuit.",
-            W / 2,
-            30,
-            { align: "center" },
-          );
-          d.text("Wines and all kinds of provisions.", W / 2, 34, {
-            align: "center",
-          });
-          d.setFont("helvetica", "bold");
-          d.setFontSize(9);
-          d.text("HEAD OFFICE:", 15, 43);
-          d.text("BRANCH OFFICE:", W - 15, 43, { align: "right" });
-          d.setFont("helvetica", "normal");
-          SHOP.head.forEach(function (t, i) {
-            d.text(t, 15, 48 + i * 4.2);
-          });
-          SHOP.branch.forEach(function (t, i) {
-            d.text(t, W - 15, 48 + i * 4.2, { align: "right" });
-          });
-          d.setLineWidth(0.7);
-          d.rect(W / 2 - 38, 45, 76, 9);
-          d.setFont("helvetica", "bold");
-          d.setFontSize(11);
-          d.text("CASH/CREDIT SALES INVOICE", W / 2, 51, { align: "center" });
-          d.setLineWidth(0.3);
-          function field(label, val, x, y, w) {
-            d.setFont("helvetica", "bold");
-            d.setFontSize(9.5);
-            d.setTextColor.apply(d, B);
-            d.text(label, x, y);
-            var lx = x + d.getTextWidth(label) + 2;
-            d.line(lx, y + 1, x + w, y + 1);
-            d.setFont("helvetica", "bolditalic");
-            d.setFontSize(11);
-            d.setTextColor(20, 35, 90);
-            d.text(String(val), lx + 1, y - 0.3, { maxWidth: x + w - lx - 2 });
-            d.setTextColor.apply(d, B);
-          }
-          field("Name:", o.name, 15, 70, 115);
-          field("Date:", o.date, 138, 70, 57);
-          field("Collect:", o.addr, 15, 79, 115);
-          field("No.:", o.no, 138, 79, 57);
-          field("Tel:", o.phone, 15, 88, 115);
-          field("Payment:", o.pay, 138, 88, 57);
-          var top = 95,
-            X = [15, 33, 124, 152, 195],
-            rows = Math.max(13, o.items.length),
-            H = 8;
-          d.setFillColor.apply(d, B);
-          d.rect(15, top, 180, H, "F");
-          d.setTextColor(255, 255, 255);
+      /* ----- PDF invoice (mirrors the printed Jakeo invoice book) ----- */
+      function buildPDF(o) {
+        var J = window.jspdf.jsPDF,
+          d = new J({ unit: "mm", format: "a4" }),
+          B = [29, 74, 156],
+          W = 210;
+        d.setDrawColor.apply(d, B);
+        d.setTextColor.apply(d, B);
+        d.setFont("helvetica", "bold");
+        d.setFontSize(36);
+        d.text("JAKEO LIMITED", W / 2, 24, { align: "center" });
+        d.setFontSize(8.5);
+        d.setFont("helvetica", "normal");
+        d.text(
+          "Distributors of all kinds of Biscuits such as Sumal Biscuits, Prime Bisco, Ok Foods, Parle, Niger Biscuit.",
+          W / 2,
+          30,
+          { align: "center" },
+        );
+        d.text("Wines and all kinds of provisions.", W / 2, 34, {
+          align: "center",
+        });
+        d.setFont("helvetica", "bold");
+        d.setFontSize(9);
+        d.text("HEAD OFFICE:", 15, 43);
+        d.text("BRANCH OFFICE:", W - 15, 43, { align: "right" });
+        d.setFont("helvetica", "normal");
+        SHOP.head.forEach(function (t, i) {
+          d.text(t, 15, 48 + i * 4.2);
+        });
+        SHOP.branch.forEach(function (t, i) {
+          d.text(t, W - 15, 48 + i * 4.2, { align: "right" });
+        });
+        d.setLineWidth(0.7);
+        d.rect(W / 2 - 38, 45, 76, 9);
+        d.setFont("helvetica", "bold");
+        d.setFontSize(11);
+        d.text("CASH/CREDIT SALES INVOICE", W / 2, 51, { align: "center" });
+        d.setLineWidth(0.3);
+        function field(label, val, x, y, w) {
           d.setFont("helvetica", "bold");
           d.setFontSize(9.5);
-          d.text("QTY", X[0] + 2, top + 5.4);
-          d.text("DESCRIPTION OF GOODS", X[1] + 2, top + 5.4);
-          d.text("RATE", X[3] - 2, top + 5.4, { align: "right" });
-          d.text("N", X[4] - 2, top + 5.4, { align: "right" });
           d.setTextColor.apply(d, B);
-          d.setLineWidth(0.4);
-          var y0 = top + H,
-            y1 = y0 + rows * H;
-          d.rect(15, top, 180, H + rows * H);
-          for (var r = 1; r <= rows; r++)
-            d.line(15, y0 + r * H - H + H, 195, y0 + r * H);
-          [X[1], X[2], X[3]].forEach(function (x) {
-            d.line(x, top, x, y1);
-          });
-          d.setTextColor(20, 35, 90);
+          d.text(label, x, y);
+          var lx = x + d.getTextWidth(label) + 2;
+          d.line(lx, y + 1, x + w, y + 1);
           d.setFont("helvetica", "bolditalic");
           d.setFontSize(11);
-          o.items.forEach(function (x, i) {
-            var y = y0 + i * H + 5.6;
-            d.text(String(x.q), X[0] + 9, y, { align: "center" });
-            d.text(x.d, X[1] + 2, y);
-            d.text(naira(x.r), X[3] - 2, y, { align: "right" });
-            d.text(naira(x.a), X[4] - 2, y, { align: "right" });
-          });
-          d.setTextColor.apply(d, B);
-          d.setFont("helvetica", "bold");
-          d.setFontSize(11);
-          d.text("TOTAL N", X[3] - 3, y1 + 8, { align: "right" });
-          d.rect(X[3], y1 + 2, 43, 9);
           d.setTextColor(20, 35, 90);
-          d.setFont("helvetica", "bolditalic");
-          d.setFontSize(12);
-          d.text(naira(o.total), X[4] - 2, y1 + 8.3, { align: "right" });
+          d.text(String(val), lx + 1, y - 0.3, { maxWidth: x + w - lx - 2 });
           d.setTextColor.apply(d, B);
-          d.setFont("helvetica", "bold");
-          d.setFontSize(9);
-          d.text("Received the above goods in good condition.", 15, y1 + 7);
-          d.text("No refund of money after payment.", 15, y1 + 11.5);
-          var wy = y1 + 22;
-          d.text("Amount in words", 15, wy);
-          d.line(48, wy + 1, 195, wy + 1);
-          d.setTextColor(20, 35, 90);
-          d.setFont("helvetica", "bolditalic");
-          d.setFontSize(10);
-          d.text(nairaWords(o.total), 49, wy - 0.3, { maxWidth: 145 });
-          d.setTextColor.apply(d, B);
-          d.setFont("helvetica", "bold");
-          d.setFontSize(11);
-          d.text("ADV. N", 15, wy + 13);
-          d.setFont("helvetica", "bolditalic");
-          d.setTextColor(20, 35, 90);
-          d.text("0", 38, wy + 13);
-          d.setTextColor.apply(d, B);
-          d.line(36, wy + 14, 80, wy + 14);
-          d.setFont("helvetica", "bold");
-          d.text("BAL. N", 110, wy + 13);
-          d.setFont("helvetica", "bolditalic");
-          d.setTextColor(20, 35, 90);
-          d.text(naira(o.total), 133, wy + 13);
-          d.setTextColor.apply(d, B);
-          d.line(131, wy + 14, 195, wy + 14);
-          d.setFont("helvetica", "bold");
-          d.setFontSize(9.5);
-          d.text("Customer's Sign", 15, wy + 26);
-          d.line(44, wy + 27, 100, wy + 27);
-          d.setFont("helvetica", "italic");
-          d.setFontSize(10);
-          d.text("Thanks for your Patronage", W / 2, wy + 40, {
-            align: "center",
-          });
-          d.setFontSize(8);
-          d.text(
-            "Order placed online. Pick up at the store. Jakeo Limited will confirm stock before release of goods.",
-            W / 2,
-            wy + 46,
-            { align: "center" },
-          );
-          return d.output("blob");
         }
-        function printHTML(o) {
-          var rows = o.items
-            .map(function (x) {
-              return (
-                "<tr><td>" +
-                x.q +
-                "</td><td>" +
-                esc(x.d) +
-                "</td><td>N " +
-                naira(x.r) +
-                "</td><td>N " +
-                naira(x.a) +
-                "</td></tr>"
-              );
-            })
-            .join("");
-          $("printArea").innerHTML =
-            "<h1>JAKEO LIMITED</h1><p style='text-align:center'>CASH/CREDIT SALES INVOICE</p><p><b>No.:</b> " +
-            esc(o.no) +
-            " &nbsp; <b>Date:</b> " +
-            o.date +
-            "<br><b>Name:</b> " +
-            esc(o.name) +
-            "<br><b>Collect:</b> " +
-            esc(o.addr) +
-            "<br><b>Tel:</b> " +
-            esc(o.phone) +
-            " &nbsp; <b>Payment:</b> " +
-            o.pay +
-            "</p><table><thead><tr><th>QTY</th><th>DESCRIPTION OF GOODS</th><th>RATE</th><th>AMOUNT</th></tr></thead><tbody>" +
-            rows +
-            "</tbody></table><p><b>TOTAL: N " +
-            naira(o.total) +
-            "</b><br>" +
-            nairaWords(o.total) +
-            "<br>ADV. N 0 &nbsp; BAL. N " +
-            naira(o.total) +
-            "</p><p>Received the above goods in good condition. No refund of money after payment.</p><p>Customer's Sign: ______________________</p><p style='text-align:center'>Thanks for your Patronage</p>";
-        }
-
-        var dl = null;
-        try {
-          if (window.claude && window.claude.use) {
-            window.claude
-              .use("downloads")
-              .then(function (x) {
-                dl = x;
-              })
-              .catch(function () {});
-          }
-        } catch (e) {}
-
-        $("pdf").addEventListener("click", function () {
-          var o = order(),
-            e = check(o);
-          if (e) {
-            msg(e, "bad");
-            return;
-          }
-          msg("");
-          function fallback() {
-            printHTML(o);
-            msg(
-              "In the print window, choose Save as PDF as the printer.",
-              "good",
+        field("Name:", o.name, 15, 70, 115);
+        field("Date:", o.date, 138, 70, 57);
+        field("Collect:", o.addr, 15, 79, 115);
+        field("No.:", o.no, 138, 79, 57);
+        field("Tel:", o.phone, 15, 88, 115);
+        field("Payment:", o.pay, 138, 88, 57);
+        var top = 95,
+          X = [15, 33, 124, 152, 195],
+          rows = Math.max(13, o.items.length),
+          H = 8;
+        d.setFillColor.apply(d, B);
+        d.rect(15, top, 180, H, "F");
+        d.setTextColor(255, 255, 255);
+        d.setFont("helvetica", "bold");
+        d.setFontSize(9.5);
+        d.text("QTY", X[0] + 2, top + 5.4);
+        d.text("DESCRIPTION OF GOODS", X[1] + 2, top + 5.4);
+        d.text("RATE", X[3] - 2, top + 5.4, { align: "right" });
+        d.text("N", X[4] - 2, top + 5.4, { align: "right" });
+        d.setTextColor.apply(d, B);
+        d.setLineWidth(0.4);
+        var y0 = top + H,
+          y1 = y0 + rows * H;
+        d.rect(15, top, 180, H + rows * H);
+        for (var r = 1; r <= rows; r++)
+          d.line(15, y0 + r * H - H + H, 195, y0 + r * H);
+        [X[1], X[2], X[3]].forEach(function (x) {
+          d.line(x, top, x, y1);
+        });
+        d.setTextColor(20, 35, 90);
+        d.setFont("helvetica", "bolditalic");
+        d.setFontSize(11);
+        o.items.forEach(function (x, i) {
+          var y = y0 + i * H + 5.6;
+          d.text(String(x.q), X[0] + 9, y, { align: "center" });
+          d.text(x.d, X[1] + 2, y);
+          d.text(naira(x.r), X[3] - 2, y, { align: "right" });
+          d.text(naira(x.a), X[4] - 2, y, { align: "right" });
+        });
+        d.setTextColor.apply(d, B);
+        d.setFont("helvetica", "bold");
+        d.setFontSize(11);
+        d.text("TOTAL N", X[3] - 3, y1 + 8, { align: "right" });
+        d.rect(X[3], y1 + 2, 43, 9);
+        d.setTextColor(20, 35, 90);
+        d.setFont("helvetica", "bolditalic");
+        d.setFontSize(12);
+        d.text(naira(o.total), X[4] - 2, y1 + 8.3, { align: "right" });
+        d.setTextColor.apply(d, B);
+        d.setFont("helvetica", "bold");
+        d.setFontSize(9);
+        d.text("Received the above goods in good condition.", 15, y1 + 7);
+        d.text("No refund of money after payment.", 15, y1 + 11.5);
+        var wy = y1 + 22;
+        d.text("Amount in words", 15, wy);
+        d.line(48, wy + 1, 195, wy + 1);
+        d.setTextColor(20, 35, 90);
+        d.setFont("helvetica", "bolditalic");
+        d.setFontSize(10);
+        d.text(nairaWords(o.total), 49, wy - 0.3, { maxWidth: 145 });
+        d.setTextColor.apply(d, B);
+        d.setFont("helvetica", "bold");
+        d.setFontSize(11);
+        d.text("ADV. N", 15, wy + 13);
+        d.setFont("helvetica", "bolditalic");
+        d.setTextColor(20, 35, 90);
+        d.text("0", 38, wy + 13);
+        d.setTextColor.apply(d, B);
+        d.line(36, wy + 14, 80, wy + 14);
+        d.setFont("helvetica", "bold");
+        d.text("BAL. N", 110, wy + 13);
+        d.setFont("helvetica", "bolditalic");
+        d.setTextColor(20, 35, 90);
+        d.text(naira(o.total), 133, wy + 13);
+        d.setTextColor.apply(d, B);
+        d.line(131, wy + 14, 195, wy + 14);
+        d.setFont("helvetica", "bold");
+        d.setFontSize(9.5);
+        d.text("Customer's Sign", 15, wy + 26);
+        d.line(44, wy + 27, 100, wy + 27);
+        d.setFont("helvetica", "italic");
+        d.setFontSize(10);
+        d.text("Thanks for your Patronage", W / 2, wy + 40, {
+          align: "center",
+        });
+        d.setFontSize(8);
+        d.text(
+          "Order placed online. Pick up at the store. Jakeo Limited will confirm stock before release of goods.",
+          W / 2,
+          wy + 46,
+          { align: "center" },
+        );
+        return d.output("blob");
+      }
+      function printHTML(o) {
+        var rows = o.items
+          .map(function (x) {
+            return (
+              "<tr><td>" +
+              x.q +
+              "</td><td>" +
+              esc(x.d) +
+              "</td><td>N " +
+              naira(x.r) +
+              "</td><td>N " +
+              naira(x.a) +
+              "</td></tr>"
             );
-            setTimeout(function () {
-              try {
-                window.print();
-              } catch (x) {
-                msg("Printing is not available here.", "bad");
-              }
-            }, 100);
-          }
-          if (!window.jspdf) {
-            fallback();
-            return;
-          }
-          var blob;
-          try {
-            blob = buildPDF(o);
-          } catch (x) {
-            fallback();
-            return;
-          }
-          if (!dl) {
-            fallback();
-            return;
-          }
-          dl.save({ filename: "Jakeo-Invoice-" + o.no + ".pdf", data: blob })
-            .then(function () {
-              msg(
-                "Invoice " +
-                  o.no +
-                  " saved. Send your order on WhatsApp so we can confirm it.",
-                "good",
-              );
+          })
+          .join("");
+        $("printArea").innerHTML =
+          "<h1>JAKEO LIMITED</h1><p style='text-align:center'>CASH/CREDIT SALES INVOICE</p><p><b>No.:</b> " +
+          esc(o.no) +
+          " &nbsp; <b>Date:</b> " +
+          o.date +
+          "<br><b>Name:</b> " +
+          esc(o.name) +
+          "<br><b>Collect:</b> " +
+          esc(o.addr) +
+          "<br><b>Tel:</b> " +
+          esc(o.phone) +
+          " &nbsp; <b>Payment:</b> " +
+          o.pay +
+          "</p><table><thead><tr><th>QTY</th><th>DESCRIPTION OF GOODS</th><th>RATE</th><th>AMOUNT</th></tr></thead><tbody>" +
+          rows +
+          "</tbody></table><p><b>TOTAL: N " +
+          naira(o.total) +
+          "</b><br>" +
+          nairaWords(o.total) +
+          "<br>ADV. N 0 &nbsp; BAL. N " +
+          naira(o.total) +
+          "</p><p>Received the above goods in good condition. No refund of money after payment.</p><p>Customer's Sign: ______________________</p><p style='text-align:center'>Thanks for your Patronage</p>";
+      }
+
+      var dl = null;
+      try {
+        if (window.claude && window.claude.use) {
+          window.claude
+            .use("downloads")
+            .then(function (x) {
+              dl = x;
             })
-            .catch(function (er) {
-              if (er && er.code === "declined")
-                msg(
-                  "Download cancelled. Press Get PDF invoice to try again.",
-                  "bad",
-                );
-              else fallback();
-            });
-        });
-        $("wa").addEventListener("click", function () {
+            .catch(function () { });
+        }
+      } catch (e) { }
+
+      $("pdf").addEventListener("click", function () {
+        var o = order(),
+          e = check(o);
+        if (e) {
+          msg(e, "bad");
+          return;
+        }
+        msg("");
+        function fallback() {
+          printHTML(o);
           msg(
-            "Opening WhatsApp. Attach your invoice picture in the chat.",
+            "In the print window, choose Save as PDF as the printer.",
             "good",
           );
-        });
-        function drawInvoice(o) {
-          var W = 1000,
-            rows = Math.max(10, o.items.length),
-            RH = 56,
-            top = 560,
-            HH = 52,
-            y1 = top + HH + rows * RH,
-            H = y1 + 400,
-            BL = "#1d4a9c",
-            TX = "#14235a",
-            F = "Arial, Helvetica, sans-serif";
-          var cv = document.createElement("canvas");
-          cv.width = W;
-          cv.height = H;
-          var c = cv.getContext("2d");
-          c.fillStyle = "#fff";
-          c.fillRect(0, 0, W, H);
-          c.strokeStyle = BL;
-          c.lineWidth = 6;
-          c.strokeRect(10, 10, W - 20, H - 20);
-          function t(s, x, y, f, col, al, mw) {
-            c.font = f + " " + F;
-            c.fillStyle = col || BL;
-            c.textAlign = al || "left";
-            if (mw) c.fillText(s, x, y, mw);
-            else c.fillText(s, x, y);
-          }
-          function ln(x1, y1_, x2, y2, w) {
-            c.strokeStyle = BL;
-            c.lineWidth = w || 2;
-            c.beginPath();
-            c.moveTo(x1, y1_);
-            c.lineTo(x2, y2);
-            c.stroke();
-          }
-          function fld(l, v, x, y, w) {
-            t(l, x, y, "bold 24px");
-            var lx = x + c.measureText(l).width + 10;
-            ln(lx, y + 8, x + w, y + 8, 2);
-            t(
-              String(v),
-              lx + 4,
-              y - 3,
-              "italic bold 28px",
-              TX,
-              "left",
-              x + w - lx - 8,
+          setTimeout(function () {
+            try {
+              window.print();
+            } catch (x) {
+              msg("Printing is not available here.", "bad");
+            }
+          }, 100);
+        }
+        if (!window.jspdf) {
+          fallback();
+          return;
+        }
+        var blob;
+        try {
+          blob = buildPDF(o);
+        } catch (x) {
+          fallback();
+          return;
+        }
+        if (!dl) {
+          fallback();
+          return;
+        }
+        dl.save({ filename: "Jakeo-Invoice-" + o.no + ".pdf", data: blob })
+          .then(function () {
+            msg(
+              "Invoice " +
+              o.no +
+              " saved. Send your order on WhatsApp so we can confirm it.",
+              "good",
             );
-          }
-          t("JAKEO LIMITED", W / 2, 115, "900 86px", BL, "center");
-          t(
-            "Distributors of all kinds of Biscuits such as Sumal Biscuits, Prime Bisco,",
-            W / 2,
-            160,
-            "20px",
-            BL,
-            "center",
-          );
-          t(
-            "Ok Foods, Parle, Niger Biscuit. Wines and all kinds of provisions.",
-            W / 2,
-            186,
-            "20px",
-            BL,
-            "center",
-          );
-          t("HEAD OFFICE:", 50, 240, "bold 20px");
-          SHOP.head.forEach(function (s, i) {
-            t(s, 50, 266 + i * 26, "19px");
+          })
+          .catch(function (er) {
+            if (er && er.code === "declined")
+              msg(
+                "Download cancelled. Press Get PDF invoice to try again.",
+                "bad",
+              );
+            else fallback();
           });
-          t("BRANCH OFFICE:", 950, 240, "bold 20px", BL, "right");
-          SHOP.branch.forEach(function (s, i) {
-            t(s, 950, 266 + i * 26, "19px", BL, "right");
-          });
+      });
+      $("wa").addEventListener("click", function () {
+        msg(
+          "Opening WhatsApp. Attach your invoice picture in the chat.",
+          "good",
+        );
+      });
+      function drawInvoice(o) {
+        var W = 1000,
+          rows = Math.max(10, o.items.length),
+          RH = 56,
+          top = 560,
+          HH = 52,
+          y1 = top + HH + rows * RH,
+          H = y1 + 400,
+          BL = "#1d4a9c",
+          TX = "#14235a",
+          F = "Arial, Helvetica, sans-serif";
+        var cv = document.createElement("canvas");
+        cv.width = W;
+        cv.height = H;
+        var c = cv.getContext("2d");
+        c.fillStyle = "#fff";
+        c.fillRect(0, 0, W, H);
+        c.strokeStyle = BL;
+        c.lineWidth = 6;
+        c.strokeRect(10, 10, W - 20, H - 20);
+        function t(s, x, y, f, col, al, mw) {
+          c.font = f + " " + F;
+          c.fillStyle = col || BL;
+          c.textAlign = al || "left";
+          if (mw) c.fillText(s, x, y, mw);
+          else c.fillText(s, x, y);
+        }
+        function ln(x1, y1_, x2, y2, w) {
           c.strokeStyle = BL;
-          c.lineWidth = 4;
-          c.strokeRect(W / 2 - 190, 330, 380, 50);
-          t("CASH/CREDIT SALES INVOICE", W / 2, 364, "bold 24px", BL, "center");
-          fld("Name:", o.name, 50, 430, 600);
-          fld("Date:", o.date, 680, 430, 270);
-          fld("Tel:", o.phone, 50, 484, 600);
-          fld("No.:", o.no, 680, 484, 270);
-          fld("Collect:", o.addr, 50, 538 - 4, 600);
-          fld("Payment:", o.pay, 680, 538 - 4, 270);
-          var X = [50, 160, 600, 770, 950];
-          c.fillStyle = BL;
-          c.fillRect(50, top, 900, HH);
-          t("QTY", X[0] + 12, top + 34, "bold 24px", "#fff");
-          t("DESCRIPTION OF GOODS", X[1] + 12, top + 34, "bold 24px", "#fff");
-          t("RATE", X[3] - 12, top + 34, "bold 24px", "#fff", "right");
-          t("N", X[4] - 12, top + 34, "bold 24px", "#fff", "right");
-          c.strokeStyle = BL;
-          c.lineWidth = 3;
-          c.strokeRect(50, top, 900, HH + rows * RH);
-          for (var r = 1; r <= rows; r++) {
-            ln(50, top + HH + r * RH, 950, top + HH + r * RH, 2);
-          }
-          [X[1], X[2], X[3]].forEach(function (x) {
-            ln(x, top, x, y1, 2);
-          });
-          o.items.forEach(function (x, i) {
-            var y = top + HH + i * RH + 38;
-            t(
-              String(x.q),
-              (X[0] + X[1]) / 2,
-              y,
-              "italic bold 28px",
-              TX,
-              "center",
-            );
-            t(
-              x.d,
-              X[1] + 12,
-              y,
-              "italic bold 28px",
-              TX,
-              "left",
-              X[2] - X[1] - 24,
-            );
-            t(naira(x.r), X[3] - 12, y, "italic bold 28px", TX, "right");
-            t(naira(x.a), X[4] - 12, y, "italic bold 28px", TX, "right");
-          });
-          t("TOTAL N", X[3] - 18, y1 + 54, "bold 28px", BL, "right");
-          c.strokeStyle = BL;
-          c.lineWidth = 3;
-          c.strokeRect(X[3], y1 + 14, 180, 56);
+          c.lineWidth = w || 2;
+          c.beginPath();
+          c.moveTo(x1, y1_);
+          c.lineTo(x2, y2);
+          c.stroke();
+        }
+        function fld(l, v, x, y, w) {
+          t(l, x, y, "bold 24px");
+          var lx = x + c.measureText(l).width + 10;
+          ln(lx, y + 8, x + w, y + 8, 2);
           t(
-            naira(o.total),
-            X[4] - 12,
-            y1 + 54,
-            "italic bold 30px",
-            TX,
-            "right",
-          );
-          t(
-            "Received the above goods in good condition.",
-            50,
-            y1 + 42,
-            "bold 20px",
-          );
-          t("No refund of money after payment.", 50, y1 + 70, "bold 20px");
-          t("Amount in words", 50, y1 + 140, "bold 22px");
-          ln(250, y1 + 148, 950, y1 + 148, 2);
-          t(
-            nairaWords(o.total),
-            256,
-            y1 + 138,
-            "italic bold 24px",
+            String(v),
+            lx + 4,
+            y - 3,
+            "italic bold 28px",
             TX,
             "left",
-            690,
+            x + w - lx - 8,
           );
-          t("ADV. N", 50, y1 + 205, "bold 26px");
-          ln(160, y1 + 213, 420, y1 + 213, 2);
-          t("0", 170, y1 + 203, "italic bold 28px", TX);
-          t("BAL. N", 520, y1 + 205, "bold 26px");
-          ln(640, y1 + 213, 950, y1 + 213, 2);
-          t(naira(o.total), 650, y1 + 203, "italic bold 28px", TX);
-          t("Customer's Sign", 50, y1 + 280, "bold 22px");
-          ln(250, y1 + 288, 560, y1 + 288, 2);
+        }
+        t("JAKEO LIMITED", W / 2, 115, "900 86px", BL, "center");
+        t(
+          "Distributors of all kinds of Biscuits such as Sumal Biscuits, Prime Bisco,",
+          W / 2,
+          160,
+          "20px",
+          BL,
+          "center",
+        );
+        t(
+          "Ok Foods, Parle, Niger Biscuit. Wines and all kinds of provisions.",
+          W / 2,
+          186,
+          "20px",
+          BL,
+          "center",
+        );
+        t("HEAD OFFICE:", 50, 240, "bold 20px");
+        SHOP.head.forEach(function (s, i) {
+          t(s, 50, 266 + i * 26, "19px");
+        });
+        t("BRANCH OFFICE:", 950, 240, "bold 20px", BL, "right");
+        SHOP.branch.forEach(function (s, i) {
+          t(s, 950, 266 + i * 26, "19px", BL, "right");
+        });
+        c.strokeStyle = BL;
+        c.lineWidth = 4;
+        c.strokeRect(W / 2 - 190, 330, 380, 50);
+        t("CASH/CREDIT SALES INVOICE", W / 2, 364, "bold 24px", BL, "center");
+        fld("Name:", o.name, 50, 430, 600);
+        fld("Date:", o.date, 680, 430, 270);
+        fld("Tel:", o.phone, 50, 484, 600);
+        fld("No.:", o.no, 680, 484, 270);
+        fld("Collect:", o.addr, 50, 538 - 4, 600);
+        fld("Payment:", o.pay, 680, 538 - 4, 270);
+        var X = [50, 160, 600, 770, 950];
+        c.fillStyle = BL;
+        c.fillRect(50, top, 900, HH);
+        t("QTY", X[0] + 12, top + 34, "bold 24px", "#fff");
+        t("DESCRIPTION OF GOODS", X[1] + 12, top + 34, "bold 24px", "#fff");
+        t("RATE", X[3] - 12, top + 34, "bold 24px", "#fff", "right");
+        t("N", X[4] - 12, top + 34, "bold 24px", "#fff", "right");
+        c.strokeStyle = BL;
+        c.lineWidth = 3;
+        c.strokeRect(50, top, 900, HH + rows * RH);
+        for (var r = 1; r <= rows; r++) {
+          ln(50, top + HH + r * RH, 950, top + HH + r * RH, 2);
+        }
+        [X[1], X[2], X[3]].forEach(function (x) {
+          ln(x, top, x, y1, 2);
+        });
+        o.items.forEach(function (x, i) {
+          var y = top + HH + i * RH + 38;
           t(
-            "Pick up at the store. Jakeo Limited confirms stock before release of goods.",
-            W / 2,
-            y1 + 335,
-            "18px",
-            BL,
+            String(x.q),
+            (X[0] + X[1]) / 2,
+            y,
+            "italic bold 28px",
+            TX,
             "center",
           );
           t(
-            "Thanks for your Patronage",
-            W / 2,
-            y1 + 372,
-            "italic 26px",
-            BL,
-            "center",
+            x.d,
+            X[1] + 12,
+            y,
+            "italic bold 28px",
+            TX,
+            "left",
+            X[2] - X[1] - 24,
           );
-          return cv;
+          t(naira(x.r), X[3] - 12, y, "italic bold 28px", TX, "right");
+          t(naira(x.a), X[4] - 12, y, "italic bold 28px", TX, "right");
+        });
+        t("TOTAL N", X[3] - 18, y1 + 54, "bold 28px", BL, "right");
+        c.strokeStyle = BL;
+        c.lineWidth = 3;
+        c.strokeRect(X[3], y1 + 14, 180, 56);
+        t(
+          naira(o.total),
+          X[4] - 12,
+          y1 + 54,
+          "italic bold 30px",
+          TX,
+          "right",
+        );
+        t(
+          "Received the above goods in good condition.",
+          50,
+          y1 + 42,
+          "bold 20px",
+        );
+        t("No refund of money after payment.", 50, y1 + 70, "bold 20px");
+        t("Amount in words", 50, y1 + 140, "bold 22px");
+        ln(250, y1 + 148, 950, y1 + 148, 2);
+        t(
+          nairaWords(o.total),
+          256,
+          y1 + 138,
+          "italic bold 24px",
+          TX,
+          "left",
+          690,
+        );
+        t("ADV. N", 50, y1 + 205, "bold 26px");
+        ln(160, y1 + 213, 420, y1 + 213, 2);
+        t("0", 170, y1 + 203, "italic bold 28px", TX);
+        t("BAL. N", 520, y1 + 205, "bold 26px");
+        ln(640, y1 + 213, 950, y1 + 213, 2);
+        t(naira(o.total), 650, y1 + 203, "italic bold 28px", TX);
+        t("Customer's Sign", 50, y1 + 280, "bold 22px");
+        ln(250, y1 + 288, 560, y1 + 288, 2);
+        t(
+          "Pick up at the store. Jakeo Limited confirms stock before release of goods.",
+          W / 2,
+          y1 + 335,
+          "18px",
+          BL,
+          "center",
+        );
+        t(
+          "Thanks for your Patronage",
+          W / 2,
+          y1 + 372,
+          "italic 26px",
+          BL,
+          "center",
+        );
+        return cv;
+      }
+      function showLink() {
+        $("waRow").hidden = false;
+        $("wa").href = waUrl();
+      }
+      function picFallback(cv, o, b) {
+        var done = function () {
+          msg(
+            "Picture saved. Now open the WhatsApp chat below and attach it.",
+            "good",
+          );
+          showLink();
+        };
+        var manual = function () {
+          $("pic").src = cv.toDataURL("image/png");
+          $("pic").hidden = false;
+          msg(
+            "Press and hold the picture below to save it, then open the WhatsApp chat and attach it.",
+            "good",
+          );
+          showLink();
+        };
+        if (!dl) {
+          manual();
+          return;
         }
-        function showLink() {
-          $("waRow").hidden = false;
-          $("wa").href = waUrl();
+        dl.save({ filename: "Jakeo-Invoice-" + o.no + ".png", data: b })
+          .then(done)
+          .catch(function (er) {
+            if (er && er.code === "declined") {
+              msg(
+                "Save cancelled. Press Send invoice picture on WhatsApp to try again.",
+                "bad",
+              );
+            } else manual();
+          });
+      }
+      function sendPic() {
+        var o = order(),
+          e = check(o);
+        if (e) {
+          msg(e, "bad");
+          return;
         }
-        function picFallback(cv, o, b) {
-          var done = function () {
-            msg(
-              "Picture saved. Now open the WhatsApp chat below and attach it.",
-              "good",
-            );
-            showLink();
-          };
-          var manual = function () {
-            $("pic").src = cv.toDataURL("image/png");
-            $("pic").hidden = false;
-            msg(
-              "Press and hold the picture below to save it, then open the WhatsApp chat and attach it.",
-              "good",
-            );
-            showLink();
-          };
-          if (!dl) {
-            manual();
-            return;
-          }
-          dl.save({ filename: "Jakeo-Invoice-" + o.no + ".png", data: b })
-            .then(done)
-            .catch(function (er) {
-              if (er && er.code === "declined") {
-                msg(
-                  "Save cancelled. Press Send invoice picture on WhatsApp to try again.",
-                  "bad",
-                );
-              } else manual();
-            });
+        msg("");
+        var cv;
+        try {
+          cv = drawInvoice(o);
+        } catch (x) {
+          msg(
+            "Could not make the picture. Use Get PDF invoice instead.",
+            "bad",
+          );
+          return;
         }
-        function sendPic() {
-          var o = order(),
-            e = check(o);
-          if (e) {
-            msg(e, "bad");
-            return;
-          }
-          msg("");
-          var cv;
-          try {
-            cv = drawInvoice(o);
-          } catch (x) {
+        cv.toBlob(function (b) {
+          if (!b) {
             msg(
               "Could not make the picture. Use Get PDF invoice instead.",
               "bad",
             );
             return;
           }
-          cv.toBlob(function (b) {
-            if (!b) {
-              msg(
-                "Could not make the picture. Use Get PDF invoice instead.",
-                "bad",
-              );
-              return;
-            }
-            var file = null;
-            try {
-              file = new File([b], "Jakeo-Invoice-" + o.no + ".png", {
-                type: "image/png",
+          var file = null;
+          try {
+            file = new File([b], "Jakeo-Invoice-" + o.no + ".png", {
+              type: "image/png",
+            });
+          } catch (x) { }
+          if (
+            file &&
+            navigator.canShare &&
+            navigator.canShare({ files: [file] }) &&
+            navigator.share
+          ) {
+            navigator
+              .share({
+                files: [file],
+                title: "Jakeo Limited order " + o.no,
+                text:
+                  "Order " +
+                  o.no +
+                  " for Jakeo Limited. Total N" +
+                  naira(o.total) +
+                  ". I will pick up at the store.",
+              })
+              .then(function () {
+                msg(
+                  "Shared. If you did not pick Jakeo’s chat, open it below and attach the picture.",
+                  "good",
+                );
+                showLink();
+              })
+              .catch(function (er) {
+                if (er && er.name === "AbortError") {
+                  msg("Sharing cancelled.", "bad");
+                } else picFallback(cv, o, b);
               });
-            } catch (x) {}
-            if (
-              file &&
-              navigator.canShare &&
-              navigator.canShare({ files: [file] }) &&
-              navigator.share
-            ) {
-              navigator
-                .share({
-                  files: [file],
-                  title: "Jakeo Limited order " + o.no,
-                  text:
-                    "Order " +
-                    o.no +
-                    " for Jakeo Limited. Total N" +
-                    naira(o.total) +
-                    ". I will pick up at the store.",
-                })
-                .then(function () {
-                  msg(
-                    "Shared. If you did not pick Jakeo’s chat, open it below and attach the picture.",
-                    "good",
-                  );
-                  showLink();
-                })
-                .catch(function (er) {
-                  if (er && er.name === "AbortError") {
-                    msg("Sharing cancelled.", "bad");
-                  } else picFallback(cv, o, b);
-                });
-            } else picFallback(cv, o, b);
-          }, "image/png");
-        }
-        $("sendpic").addEventListener("click", sendPic);
-        $("reset").addEventListener("click", function () {
-          qty = PRODUCTS.map(function () {
-            return 0;
-          });
-          PRODUCTS.forEach(function (p, i) {
-            toggle(i, false);
-          });
-          ["name", "phone"].forEach(function (i) {
-            $(i).value = "";
-          });
-          $("pickSearch").value = "";
-          filterPicker();
-          openPicker(false);
-          orderNo = newOrderNo();
-          $("ono").textContent = orderNo;
-          msg("");
-          $("waRow").hidden = true;
-          $("pic").hidden = true;
-          calc();
+          } else picFallback(cv, o, b);
+        }, "image/png");
+      }
+      $("sendpic").addEventListener("click", sendPic);
+      $("reset").addEventListener("click", function () {
+        qty = PRODUCTS.map(function () {
+          return 0;
         });
-
+        PRODUCTS.forEach(function (p, i) {
+          toggle(i, false);
+        });
+        ["name", "phone"].forEach(function (i) {
+          $(i).value = "";
+        });
+        $("pickSearch").value = "";
+        filterPicker();
+        openPicker(false);
         orderNo = newOrderNo();
         $("ono").textContent = orderNo;
+        msg("");
+        $("waRow").hidden = true;
+        $("pic").hidden = true;
         calc();
-      })();
-    </script>
-  </body>
+      });
+
+      orderNo = newOrderNo();
+      $("ono").textContent = orderNo;
+      calc();
+    })();
+  </script>
+</body>
+
 </html>
