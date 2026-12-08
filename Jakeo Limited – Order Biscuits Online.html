@@ -333,35 +333,151 @@
         color: var(--ok);
       }
       .pick {
+        position: relative;
         margin-bottom: 16px;
       }
-      .chips {
+      .pick-btn {
+        width: 100%;
         display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
         margin-top: 6px;
-      }
-      .chip {
+        padding: 10px 12px;
         font: inherit;
-        font-weight: 600;
-        border: 2px solid var(--ink);
-        background: transparent;
+        font-weight: 700;
         color: var(--ink);
-        padding: 8px 12px;
+        background: var(--soft);
+        border: 2px solid var(--ink);
         border-radius: 3px;
         cursor: pointer;
         text-align: left;
       }
-      .chip small {
-        display: block;
-        font-weight: 400;
+      .pick-btn::after {
+        content: "▾";
+        font-size: 16px;
+        line-height: 1;
+        transition: transform 0.15s ease;
       }
-      .chip[aria-pressed="true"] {
+      .pick-btn[aria-expanded="true"]::after {
+        transform: rotate(180deg);
+      }
+      .pick-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 20;
+        margin-top: 4px;
+        background: var(--paper);
+        border: 2px solid var(--ink);
+        border-radius: 3px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      }
+      .pick-menu[hidden] {
+        display: none;
+      }
+      .pick-search-wrap {
+        padding: 8px;
+        border-bottom: 1px solid var(--rule);
+      }
+      .pick-search {
+        width: 100%;
+        font: inherit;
+        font-size: 14px;
+        padding: 7px 10px;
+        color: var(--text);
+        background: var(--paper);
+        border: 1px solid var(--rule);
+        border-radius: 3px;
+      }
+      .pick-list {
+        max-height: 250px;
+        overflow-y: auto;
+      }
+      .pick-opt {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 9px 12px;
+        font: inherit;
+        font-weight: 600;
+        color: var(--text);
+        background: transparent;
+        border: 0;
+        border-top: 1px solid var(--rule);
+        cursor: pointer;
+        text-align: left;
+      }
+      .pick-opt:first-child {
+        border-top: 0;
+      }
+      .pick-opt:hover {
+        background: var(--soft);
+      }
+      .pick-opt[hidden] {
+        display: none;
+      }
+      .pick-opt .po-name {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .pick-opt .po-box {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 18px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid var(--ink);
+        border-radius: 3px;
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--paper);
+        background: transparent;
+      }
+      .pick-opt[aria-pressed="true"] {
+        background: var(--soft);
+      }
+      .pick-opt[aria-pressed="true"] .po-box {
+        background: var(--ink);
+      }
+      .pick-opt[aria-pressed="true"] .po-box::before {
+        content: "✓";
+      }
+      .pick-opt small {
+        font-weight: 600;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      .pick-empty {
+        padding: 12px;
+        text-align: center;
+        font-size: 13px;
+        opacity: 0.75;
+      }
+      .pick-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 10px;
+        border-top: 1px solid var(--rule);
+        background: var(--soft);
+        font-size: 13px;
+      }
+      .pick-done {
+        font: inherit;
+        font-weight: 700;
+        padding: 5px 12px;
+        border: 1px solid var(--ink);
         background: var(--ink);
         color: var(--paper);
-      }
-      .chip[aria-pressed="true"] span::before {
-        content: "✓ ";
+        border-radius: 3px;
+        cursor: pointer;
       }
       .row[hidden],
       #empty[hidden] {
@@ -459,9 +575,41 @@
           Choose the goods you want. They are added to your invoice, then you
           set how many cartons of each (0 to 200) and get your invoice as a PDF.
         </p>
-        <div class="pick">
+        <div class="pick" id="pick">
           <span class="lbl">1. Choose your goods</span>
-          <div class="chips" id="chips"></div>
+          <button
+            type="button"
+            class="pick-btn"
+            id="pickBtn"
+            aria-expanded="false"
+            aria-controls="pickMenu"
+          >
+            <span id="pickBtnText">Select products…</span>
+          </button>
+          <div class="pick-menu" id="pickMenu" hidden>
+            <div class="pick-search-wrap">
+              <input
+                type="search"
+                class="pick-search"
+                id="pickSearch"
+                placeholder="Search products…"
+                aria-label="Search products"
+              />
+            </div>
+            <div
+              class="pick-list"
+              id="pickList"
+              role="group"
+              aria-label="Available products"
+            ></div>
+            <div class="pick-empty" id="pickEmpty" hidden>
+              No matching products
+            </div>
+            <div class="pick-foot">
+              <span id="pickCount">0 selected</span>
+              <button type="button" class="pick-done" id="pickDone">Done</button>
+            </div>
+          </div>
         </div>
         <span class="lbl" style="display: block; margin-bottom: 6px"
           >2. Set the number of cartons on your invoice</span
@@ -682,7 +830,7 @@
 
         /* ----- product rows ----- */
         var rowEls = [],
-          chips = [],
+          opts = [],
           sel = PRODUCTS.map(function () {
             return false;
           });
@@ -746,32 +894,73 @@
           rowEls.push(r);
         });
 
+        function updatePickLabel() {
+          var count = sel.filter(Boolean).length;
+          $("pickCount").textContent = count + " selected";
+          $("pickBtnText").textContent = count
+            ? count + (count === 1 ? " product selected" : " products selected")
+            : "Select products…";
+        }
+        function openPicker(open) {
+          $("pickMenu").hidden = !open;
+          $("pickBtn").setAttribute("aria-expanded", open ? "true" : "false");
+          if (open) $("pickSearch").focus();
+        }
+        function filterPicker() {
+          var q = $("pickSearch").value.trim().toLowerCase(),
+            shown = 0;
+          PRODUCTS.forEach(function (p, i) {
+            var match = !q || p.n.toLowerCase().indexOf(q) !== -1;
+            opts[i].hidden = !match;
+            if (match) shown++;
+          });
+          $("pickEmpty").hidden = shown > 0;
+        }
         function toggle(i, on) {
           sel[i] = on;
           qty[i] = on ? 1 : 0;
           rowEls[i].hidden = !on;
           rowEls[i].querySelector("input").value = qty[i];
-          chips[i].setAttribute("aria-pressed", on ? "true" : "false");
+          opts[i].setAttribute("aria-pressed", on ? "true" : "false");
           $("empty").hidden = sel.some(Boolean);
+          updatePickLabel();
           if (on) msg("");
           calc();
         }
         PRODUCTS.forEach(function (p, i) {
-          var c = document.createElement("button");
-          c.type = "button";
-          c.className = "chip";
-          c.setAttribute("aria-pressed", "false");
-          c.innerHTML =
-            "<span>" +
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "pick-opt";
+          b.setAttribute("aria-pressed", "false");
+          b.innerHTML =
+            '<span class="po-name"><span class="po-box" aria-hidden="true"></span><span>' +
             esc(p.n) +
-            "</span><small>₦" +
+            "</span></span><small>₦" +
             naira(p.r) +
-            " per carton</small>";
-          c.addEventListener("click", function () {
+            " / carton</small>";
+          b.addEventListener("click", function () {
             toggle(i, !sel[i]);
           });
-          $("chips").appendChild(c);
-          chips.push(c);
+          $("pickList").appendChild(b);
+          opts.push(b);
+        });
+        $("pickBtn").addEventListener("click", function () {
+          openPicker($("pickMenu").hidden);
+        });
+        $("pickDone").addEventListener("click", function () {
+          openPicker(false);
+        });
+        $("pickSearch").addEventListener("input", filterPicker);
+        document.addEventListener("click", function (e) {
+          if (!$("pickMenu").hidden && !$("pick").contains(e.target)) {
+            openPicker(false);
+          }
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !$("pickMenu").hidden) {
+            openPicker(false);
+            $("pickBtn").focus();
+          }
         });
         function items() {
           var o = [];
@@ -1406,6 +1595,9 @@
           ["name", "phone"].forEach(function (i) {
             $(i).value = "";
           });
+          $("pickSearch").value = "";
+          filterPicker();
+          openPicker(false);
           orderNo = newOrderNo();
           $("ono").textContent = orderNo;
           msg("");
