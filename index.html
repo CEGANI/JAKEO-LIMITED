@@ -584,6 +584,296 @@
       margin: 16px 0 4px;
     }
 
+    .nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      margin-bottom: 12px;
+    }
+
+    .nav-btn {
+      font: inherit;
+      font-weight: 800;
+      font-size: clamp(12.5px, 3vw, 15px);
+      padding: 11px 8px;
+      border: 0;
+      border-left: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .nav-btn:first-child {
+      border-left: 0;
+    }
+
+    .nav-btn:hover {
+      background: var(--soft);
+    }
+
+    .nav-btn[aria-current="page"] {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .page[hidden] {
+      display: none;
+    }
+
+    .lookup-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .lookup-bar input {
+      flex: 1 1 220px;
+      font: inherit;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 10px 12px;
+      color: var(--text);
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 3px;
+    }
+
+    .lookup-card {
+      margin-top: 14px;
+      border: 2px solid var(--ink);
+      padding: 14px;
+      background: var(--soft);
+    }
+
+    .lookup-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px 14px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .lookup-meta b {
+      color: var(--ink);
+    }
+
+    .lookup-card .tablewrap {
+      background: var(--paper);
+    }
+
+    .lookup-row {
+      display: grid;
+      grid-template-columns: 70px 1fr 110px 110px;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 8px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .lookup-head {
+      display: grid;
+      grid-template-columns: 70px 1fr 110px 110px;
+      gap: 6px;
+      padding: 6px 8px;
+      background: var(--ink);
+      color: var(--paper);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .lookup-head .r,
+    .lookup-row .r {
+      text-align: right;
+    }
+
+    .lookup-row .q {
+      text-align: center;
+      font-weight: 700;
+    }
+
+    @media (max-width: 560px) {
+      .lookup-head {
+        display: none;
+      }
+
+      .lookup-row {
+        grid-template-columns: 1fr auto;
+      }
+
+      .lookup-row .q {
+        text-align: left;
+      }
+    }
+
+    .stock-gate {
+      max-width: 420px;
+      margin: 18px auto 8px;
+      border: 2px solid var(--ink);
+      padding: 18px;
+      background: var(--soft);
+    }
+
+    .stock-gate label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .stock-gate input[type="password"],
+    .stock-gate input[type="text"],
+    .stock-pw-form input {
+      width: 100%;
+      font: inherit;
+      font-weight: 700;
+      padding: 9px 10px;
+      color: var(--text);
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 3px;
+    }
+
+    .stock-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .stock-bar input[type="search"] {
+      flex: 1 1 200px;
+      font: inherit;
+      font-size: 14px;
+      padding: 8px 10px;
+      color: var(--text);
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 3px;
+    }
+
+    .stock-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .stock-head,
+    .stock-row {
+      display: grid;
+      grid-template-columns: 1fr 140px 110px;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 8px;
+    }
+
+    .stock-head {
+      background: var(--ink);
+      color: var(--paper);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .stock-row {
+      border-top: 1px solid var(--rule);
+    }
+
+    .stock-row[hidden] {
+      display: none;
+    }
+
+    .stock-row .nm {
+      font-weight: 600;
+    }
+
+    .stock-row .nm small {
+      display: block;
+      font-weight: 400;
+      opacity: 0.75;
+    }
+
+    .stock-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 3px;
+      border: 1px solid currentColor;
+      text-align: center;
+    }
+
+    .stock-badge.ok {
+      color: var(--ok);
+    }
+
+    .stock-badge.low {
+      color: var(--ink);
+    }
+
+    .stock-badge.out {
+      color: var(--red);
+    }
+
+    .stock-pw-form {
+      border: 1px solid var(--rule);
+      background: var(--soft);
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .stock-pw-form[hidden] {
+      display: none;
+    }
+
+    .stock-pw-form label {
+      flex: 1 1 160px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    @media (max-width: 560px) {
+      .stock-head {
+        display: none;
+      }
+
+      .stock-row {
+        grid-template-columns: 1fr auto;
+        grid-template-areas: "n b" "s s";
+        padding: 10px;
+      }
+
+      .stock-row .nm {
+        grid-area: n;
+      }
+
+      .stock-row .stock-status {
+        grid-area: b;
+      }
+
+      .stock-row .step {
+        grid-area: s;
+        justify-self: start;
+        margin-top: 4px;
+      }
+    }
+
     #printArea {
       display: none;
     }
@@ -636,6 +926,11 @@
 
 <body>
   <main>
+    <nav class="nav" aria-label="Website pages">
+      <button type="button" class="nav-btn" data-page="invoice" aria-current="page">Invoice</button>
+      <button type="button" class="nav-btn" data-page="lookup">Check Reference</button>
+      <button type="button" class="nav-btn" data-page="stock">Stock List</button>
+    </nav>
     <div class="sheet">
       <div class="brand">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 140" role="img" aria-label="JAKEO LIMITED logo">
@@ -655,6 +950,7 @@
             letter-spacing="14" fill="#2F5D9B">LIMITED</text>
         </svg>
       </div>
+      <section class="page" id="page-invoice">
       <p class="tagline">
         Distributors of all kinds of biscuits such as Sumal Biscuits, Prime
         Bisco, Ok Foods, Parle and Niger Biscuit. Wines and all kinds of
@@ -752,6 +1048,90 @@
         released. Order no. <span id="ono"></span>
       </p>
       <p class="foot">Thanks for your patronage.</p>
+      </section>
+
+      <section class="page" id="page-lookup" hidden>
+        <span class="tag">INVOICE REFERENCE CHECK</span>
+        <p class="lead">
+          Enter an invoice reference code (for example <b>JKO-261209-1234</b>) to bring back the saved invoice for crosschecking.
+        </p>
+        <form class="lookup-bar" id="lookupForm">
+          <input type="search" id="lookupInput" placeholder="Enter invoice reference code (e.g. JKO-...)"
+            aria-label="Invoice reference code" autocomplete="off" />
+          <button type="submit" class="b">Search invoice</button>
+        </form>
+        <p class="msg" id="lookupMsg" role="alert"></p>
+        <div class="lookup-card" id="lookupResult" hidden>
+          <div class="lookup-meta" id="lookupMeta"></div>
+          <div class="tablewrap">
+            <div class="lookup-head">
+              <span style="text-align: center">Qty</span>
+              <span>Description of goods</span>
+              <span class="r">Rate (₦)</span>
+              <span class="r">Amount (₦)</span>
+            </div>
+            <div id="lookupItems"></div>
+          </div>
+          <div class="totals" style="margin-bottom: 8px">
+            <div>
+              <span class="lbl">Amount in words</span>
+              <div class="words" id="lookupWords"></div>
+            </div>
+            <div class="tot">
+              <div class="g"><span>Total ₦</span><span id="lookupTotal">0</span></div>
+              <div><span>Adv. ₦</span><span>0</span></div>
+              <div class="g"><span>Bal. ₦</span><span id="lookupBal">0</span></div>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="button" class="b" id="lookupPrint">Print / Save PDF copy</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-stock" hidden>
+        <span class="tag">STOCK CHECKING LIST</span>
+        <div class="stock-gate" id="stockGate">
+          <p class="lead" style="margin-bottom: 12px">
+            Enter the password to access and update the stock list.
+          </p>
+          <form id="stockAuthForm">
+            <label for="stockPassInput">Stock page password</label>
+            <input type="password" id="stockPassInput" autocomplete="current-password" placeholder="Enter password" />
+            <label style="display: flex; align-items: center; gap: 6px; margin: 10px 0 14px; font-weight: 600; cursor: pointer">
+              <input type="checkbox" id="stockShowPass" /> Show password
+            </label>
+            <button type="submit" class="b" style="width: 100%">Unlock Stock List</button>
+          </form>
+          <p class="msg" id="stockAuthMsg" role="alert"></p>
+        </div>
+
+        <div id="stockPanel" hidden>
+          <p class="lead">
+            Enter the current number of cartons for each commodity. When an invoice is printed or saved, sold quantities are automatically subtracted here.
+          </p>
+          <div class="stock-bar">
+            <input type="search" id="stockSearch" placeholder="Search commodities…" aria-label="Search commodities" />
+            <button type="button" class="b alt" id="stockTogglePw">Change password</button>
+            <button type="button" class="b alt" id="stockLock">Lock page</button>
+          </div>
+          <form class="stock-pw-form" id="stockPwForm" hidden>
+            <label>New password<input type="password" id="stockNewPw" autocomplete="new-password" placeholder="At least 4 characters" /></label>
+            <label>Confirm password<input type="password" id="stockConfirmPw" autocomplete="new-password" placeholder="Repeat new password" /></label>
+            <button type="submit" class="b">Save password</button>
+            <button type="button" class="b alt" id="stockCancelPw">Cancel</button>
+          </form>
+          <div class="stock-stats" id="stockStats"></div>
+          <div class="tablewrap" id="stockList" role="group" aria-label="Stock commodities">
+            <div class="stock-head">
+              <span>Commodity</span>
+              <span style="text-align: center">Available (Cartons)</span>
+              <span style="text-align: center">Status</span>
+            </div>
+          </div>
+          <p class="msg" id="stockMsg" role="status"></p>
+        </div>
+      </section>
     </div>
   </main>
   <div id="printArea"></div>
@@ -772,6 +1152,7 @@
           "Owerri, Imo State.",
           "Tel: 08129200293",
         ],
+        stockPass: "jakeo123",
       };
       var PRODUCTS = [
         { n: "fab choco x48", r: 9100 },
@@ -1319,6 +1700,7 @@
         }
         msg("");
         function fallback() {
+          recordInvoiceAndDeductStock(o);
           printHTML(o);
           msg(
             "In the print window, choose Save as PDF as the printer.",
@@ -1349,6 +1731,7 @@
         }
         dl.save({ filename: "Jakeo-Invoice-" + o.no + ".pdf", data: blob })
           .then(function () {
+            recordInvoiceAndDeductStock(o);
             msg(
               "Invoice " +
               o.no +
@@ -1555,6 +1938,7 @@
       }
       function picFallback(cv, o, b) {
         var done = function () {
+          recordInvoiceAndDeductStock(o);
           msg(
             "Picture saved. Now open the WhatsApp chat below and attach it.",
             "good",
@@ -1562,6 +1946,7 @@
           showLink();
         };
         var manual = function () {
+          recordInvoiceAndDeductStock(o);
           $("pic").src = cv.toDataURL("image/png");
           $("pic").hidden = false;
           msg(
@@ -1635,6 +2020,7 @@
                   ". I will pick up at the store.",
               })
               .then(function () {
+                recordInvoiceAndDeductStock(o);
                 msg(
                   "Shared. If you did not pick Jakeo’s chat, open it below and attach the picture.",
                   "good",
@@ -1671,9 +2057,357 @@
         calc();
       });
 
+      /* ----- persistence, navigation, reference lookup & stock ----- */
+      var INV_KEY = "jakeo_invoices_v1",
+        STK_KEY = "jakeo_stock_v1",
+        PW_KEY = "jakeo_stock_pw_v1";
+
+      function readJSON(k, fb) {
+        try {
+          var raw = localStorage.getItem(k);
+          return raw ? JSON.parse(raw) : fb;
+        } catch (e) {
+          return fb;
+        }
+      }
+      function writeJSON(k, v) {
+        try {
+          localStorage.setItem(k, JSON.stringify(v));
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+      function loadInvoices() {
+        var d = readJSON(INV_KEY, {});
+        return d && typeof d === "object" ? d : {};
+      }
+      function saveInvoices(d) {
+        return writeJSON(INV_KEY, d);
+      }
+      function loadStock() {
+        var d = readJSON(STK_KEY, {});
+        return d && typeof d === "object" ? d : {};
+      }
+      function saveStock(d) {
+        return writeJSON(STK_KEY, d);
+      }
+      function getStockPw() {
+        try {
+          var p = localStorage.getItem(PW_KEY);
+          return p ? p : SHOP.stockPass;
+        } catch (e) {
+          return SHOP.stockPass;
+        }
+      }
+      function setStockPw(p) {
+        try {
+          localStorage.setItem(PW_KEY, p);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function recordInvoiceAndDeductStock(o) {
+        if (!o || !o.no || !o.items || !o.items.length) return;
+        var invs = loadInvoices(),
+          prev = invs[o.no],
+          stock = loadStock();
+        if (prev && Array.isArray(prev.items)) {
+          prev.items.forEach(function (x) {
+            if (Object.prototype.hasOwnProperty.call(stock, x.d)) {
+              stock[x.d] = Math.max(0, Number(stock[x.d] || 0) + Number(x.q || 0));
+            }
+          });
+        }
+        o.items.forEach(function (x) {
+          var cur = Object.prototype.hasOwnProperty.call(stock, x.d)
+            ? Number(stock[x.d] || 0)
+            : 0;
+          stock[x.d] = Math.max(0, cur - Number(x.q || 0));
+        });
+        invs[o.no] = {
+          no: o.no,
+          date: o.date,
+          name: o.name,
+          phone: o.phone,
+          addr: o.addr,
+          pay: o.pay,
+          items: o.items.map(function (x) {
+            return { q: x.q, d: x.d, r: x.r, a: x.a };
+          }),
+          total: o.total,
+          savedAt: new Date().toISOString(),
+        };
+        saveInvoices(invs);
+        saveStock(stock);
+        renderStock();
+      }
+
+      /* ----- navigation ----- */
+      var navBtns = document.querySelectorAll(".nav-btn"),
+        pages = {
+          invoice: $("page-invoice"),
+          lookup: $("page-lookup"),
+          stock: $("page-stock"),
+        },
+        stockUnlocked = false;
+
+      function showPage(name, skipHash) {
+        if (!pages[name]) name = "invoice";
+        Object.keys(pages).forEach(function (k) {
+          pages[k].hidden = k !== name;
+        });
+        navBtns.forEach(function (b) {
+          if (b.getAttribute("data-page") === name) {
+            b.setAttribute("aria-current", "page");
+          } else {
+            b.removeAttribute("aria-current");
+          }
+        });
+        openPicker(false);
+        if (name === "stock" && stockUnlocked) renderStock();
+        if (!skipHash && location.hash !== "#" + name) {
+          try {
+            history.replaceState(null, "", "#" + name);
+          } catch (e) {
+            location.hash = "#" + name;
+          }
+        }
+      }
+      navBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          showPage(b.getAttribute("data-page"));
+        });
+      });
+      window.addEventListener("hashchange", function () {
+        showPage((location.hash || "").replace("#", ""), true);
+      });
+
+      /* ----- invoice reference lookup ----- */
+      var currentLookupInv = null;
+      function lookupMsg(t, k) {
+        var m = $("lookupMsg");
+        m.textContent = t || "";
+        m.className = "msg" + (k ? " " + k : "");
+      }
+      function renderLookup(inv) {
+        currentLookupInv = inv;
+        $("lookupMeta").innerHTML =
+          "<div><b>Ref No.:</b> " + esc(inv.no) + "</div>" +
+          "<div><b>Date:</b> " + esc(inv.date || "-") + "</div>" +
+          "<div><b>Name:</b> " + esc(inv.name || "-") + "</div>" +
+          "<div><b>Phone:</b> " + esc(inv.phone || "-") + "</div>" +
+          "<div><b>Payment:</b> " + esc(inv.pay || "-") + "</div>" +
+          "<div><b>Collect:</b> " + esc(inv.addr || "-") + "</div>";
+        $("lookupItems").innerHTML = (inv.items || [])
+          .map(function (x) {
+            return (
+              '<div class="lookup-row">' +
+              '<div class="q">' + Number(x.q || 0) + "</div>" +
+              "<div>" + esc(x.d) + "</div>" +
+              '<div class="r">₦' + naira(x.r) + "</div>" +
+              '<div class="r"><b>₦' + naira(x.a) + "</b></div>" +
+              "</div>"
+            );
+          })
+          .join("");
+        $("lookupTotal").textContent = naira(inv.total);
+        $("lookupBal").textContent = naira(inv.total);
+        $("lookupWords").textContent = nairaWords(inv.total);
+        $("lookupResult").hidden = false;
+      }
+      $("lookupForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var q = $("lookupInput").value.trim().toUpperCase();
+        if (!q) {
+          $("lookupResult").hidden = true;
+          currentLookupInv = null;
+          lookupMsg("Enter an invoice reference code to search.", "bad");
+          return;
+        }
+        var invs = loadInvoices(),
+          found = invs[q] || null;
+        if (!found) {
+          Object.keys(invs).some(function (k) {
+            if (k.toUpperCase() === q) {
+              found = invs[k];
+              return true;
+            }
+            return false;
+          });
+        }
+        if (!found) {
+          $("lookupResult").hidden = true;
+          currentLookupInv = null;
+          lookupMsg(
+            'No invoice found for reference "' + q + '". Check the code and ensure it was generated on this device.',
+            "bad",
+          );
+          return;
+        }
+        lookupMsg("Invoice found for " + found.no + ".", "good");
+        renderLookup(found);
+      });
+      $("lookupPrint").addEventListener("click", function () {
+        if (!currentLookupInv) return;
+        printHTML(currentLookupInv);
+        setTimeout(function () {
+          try {
+            window.print();
+          } catch (x) {
+            lookupMsg("Printing is not available here.", "bad");
+          }
+        }, 100);
+      });
+
+      /* ----- stock checking list ----- */
+      var stockRowEls = [];
+      function stockAuthMsg(t, k) {
+        var m = $("stockAuthMsg");
+        m.textContent = t || "";
+        m.className = "msg" + (k ? " " + k : "");
+      }
+      function stockMsg(t, k) {
+        var m = $("stockMsg");
+        m.textContent = t || "";
+        m.className = "msg" + (k ? " " + k : "");
+      }
+      function stockStatusInfo(n) {
+        if (n <= 0) return { cls: "out", text: "Out of stock" };
+        if (n <= 5) return { cls: "low", text: "Low stock" };
+        return { cls: "ok", text: "In stock" };
+      }
+      function setStockValue(productName, val) {
+        val = Math.floor(Number(val));
+        if (!isFinite(val) || val < 0) val = 0;
+        var stock = loadStock();
+        stock[productName] = val;
+        saveStock(stock);
+        renderStock();
+        stockMsg("Stock updated (" + productName + ": " + val + " cartons).", "good");
+      }
+
+      PRODUCTS.forEach(function (p) {
+        var r = document.createElement("div");
+        r.className = "stock-row";
+        r.innerHTML =
+          '<div class="nm">' +
+          esc(p.n) +
+          "<small>₦" +
+          naira(p.r) +
+          " per carton</small></div>" +
+          '<div class="step">' +
+          '<button type="button" aria-label="Decrease stock for ' + esc(p.n) + '">−</button>' +
+          '<input type="number" min="0" step="1" inputmode="numeric" value="0" aria-label="Stock cartons for ' + esc(p.n) + '">' +
+          '<button type="button" aria-label="Increase stock for ' + esc(p.n) + '">+</button>' +
+          "</div>" +
+          '<div class="stock-status" style="text-align: center"><span class="stock-badge out">Out of stock</span></div>';
+        var inp = r.querySelector("input"),
+          bs = r.querySelectorAll(".step button");
+        inp.addEventListener("change", function () {
+          setStockValue(p.n, inp.value);
+        });
+        inp.addEventListener("blur", function () {
+          setStockValue(p.n, inp.value);
+        });
+        bs[0].addEventListener("click", function () {
+          var cur = Math.floor(Number(inp.value) || 0);
+          setStockValue(p.n, Math.max(0, cur - 1));
+        });
+        bs[1].addEventListener("click", function () {
+          var cur = Math.floor(Number(inp.value) || 0);
+          setStockValue(p.n, cur + 1);
+        });
+        $("stockList").appendChild(r);
+        stockRowEls.push({ el: r, name: p.n, inp: inp, badge: r.querySelector(".stock-badge") });
+      });
+
+      function renderStock() {
+        var stock = loadStock(),
+          totalCartons = 0,
+          outCount = 0;
+        stockRowEls.forEach(function (row) {
+          var v = Object.prototype.hasOwnProperty.call(stock, row.name)
+            ? Math.max(0, Math.floor(Number(stock[row.name]) || 0))
+            : 0;
+          if (document.activeElement !== row.inp) row.inp.value = v;
+          var st = stockStatusInfo(v);
+          row.badge.className = "stock-badge " + st.cls;
+          row.badge.textContent = st.text;
+          totalCartons += v;
+          if (v <= 0) outCount++;
+        });
+        $("stockStats").innerHTML =
+          "<span>Commodities: " + PRODUCTS.length + "</span>" +
+          "<span>Total cartons available: " + naira(totalCartons) + "</span>" +
+          "<span>Out of stock: " + outCount + "</span>";
+        filterStock();
+      }
+      function filterStock() {
+        var q = $("stockSearch").value.trim().toLowerCase();
+        stockRowEls.forEach(function (row) {
+          row.el.hidden = !(!q || row.name.toLowerCase().indexOf(q) !== -1);
+        });
+      }
+      $("stockSearch").addEventListener("input", filterStock);
+      $("stockShowPass").addEventListener("change", function () {
+        $("stockPassInput").type = $("stockShowPass").checked ? "text" : "password";
+      });
+      $("stockAuthForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        if ($("stockPassInput").value === getStockPw()) {
+          stockUnlocked = true;
+          $("stockPassInput").value = "";
+          stockAuthMsg("");
+          $("stockGate").hidden = true;
+          $("stockPanel").hidden = false;
+          renderStock();
+        } else {
+          stockAuthMsg("Incorrect password. Please try again.", "bad");
+        }
+      });
+      $("stockLock").addEventListener("click", function () {
+        stockUnlocked = false;
+        $("stockPanel").hidden = true;
+        $("stockPwForm").hidden = true;
+        $("stockGate").hidden = false;
+        stockMsg("");
+        stockAuthMsg("");
+      });
+      $("stockTogglePw").addEventListener("click", function () {
+        $("stockPwForm").hidden = !$("stockPwForm").hidden;
+        if (!$("stockPwForm").hidden) $("stockNewPw").focus();
+      });
+      $("stockCancelPw").addEventListener("click", function () {
+        $("stockPwForm").hidden = true;
+        $("stockNewPw").value = "";
+        $("stockConfirmPw").value = "";
+      });
+      $("stockPwForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var np = $("stockNewPw").value,
+          cp = $("stockConfirmPw").value;
+        if (np.length < 4) {
+          stockMsg("Password must be at least 4 characters.", "bad");
+          return;
+        }
+        if (np !== cp) {
+          stockMsg("Passwords do not match.", "bad");
+          return;
+        }
+        setStockPw(np);
+        $("stockNewPw").value = "";
+        $("stockConfirmPw").value = "";
+        $("stockPwForm").hidden = true;
+        stockMsg("Stock page password updated.", "good");
+      });
+
       orderNo = newOrderNo();
       $("ono").textContent = orderNo;
       calc();
+      showPage((location.hash || "").replace("#", ""), true);
     })();
   </script>
 </body>
