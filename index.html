@@ -216,6 +216,11 @@
       -webkit-appearance: none;
     }
 
+    .step button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
     @media (max-width: 560px) {
       .head {
         display: none;
@@ -518,6 +523,21 @@
       font-weight: 600;
       color: var(--ink);
       white-space: nowrap;
+    }
+
+    .pick-opt:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      background: transparent;
+    }
+
+    .pick-opt:disabled .po-box {
+      border-color: var(--rule);
+    }
+
+    .pick-opt small.po-out {
+      color: var(--red);
+      font-weight: 700;
     }
 
     .pick-empty {
@@ -951,109 +971,110 @@
         </svg>
       </div>
       <section class="page" id="page-invoice">
-      <p class="tagline">
-        Distributors of all kinds of biscuits such as Sumal Biscuits, Prime
-        Bisco, Ok Foods, Parle and Niger Biscuit. Wines and all kinds of
-        provisions.
-      </p>
-      <div class="offices">
-        <div>
-          <b>HEAD OFFICE</b># 48 Douglas/Rotobi Street<br />Owerri, Imo
-          State.<br />Tel: 08036223908
-        </div>
-        <div style="text-align: right">
-          <b>BRANCH OFFICE</b>No 57 Royce Road,<br />Owerri, Imo State.<br />Tel:
-          08129200293
-        </div>
-      </div>
-      <span class="tag">CASH/CREDIT SALES INVOICE</span>
-      <p class="lead">
-        Choose the goods you want. They are added to your invoice, then you
-        set how many cartons of each (0 to 200) and get your invoice as a PDF.
-      </p>
-      <div class="pick" id="pick">
-        <span class="lbl">1. Choose your goods</span>
-        <button type="button" class="pick-btn" id="pickBtn" aria-expanded="false" aria-controls="pickMenu">
-          <span id="pickBtnText">Select products…</span>
-        </button>
-        <div class="pick-menu" id="pickMenu" hidden>
-          <div class="pick-search-wrap">
-            <input type="search" class="pick-search" id="pickSearch" placeholder="Search products…"
-              aria-label="Search products" />
-          </div>
-          <div class="pick-list" id="pickList" role="group" aria-label="Available products"></div>
-          <div class="pick-empty" id="pickEmpty" hidden>
-            No matching products
-          </div>
-          <div class="pick-foot">
-            <span id="pickCount">0 selected</span>
-            <button type="button" class="pick-done" id="pickDone">Done</button>
-          </div>
-        </div>
-      </div>
-      <span class="lbl" style="display: block; margin-bottom: 6px">2. Set the number of cartons on your invoice</span>
-
-      <div class="tablewrap" id="list" role="group" aria-label="Products">
-        <div class="head">
-          <span>Description of goods</span><span style="text-align: center">Qty (0–100)</span><span class="r">Rate
-            (₦)</span><span class="r">Amount (₦)</span>
-        </div>
-        <div id="empty">
-          Your invoice is empty. Choose goods above to add them here.
-        </div>
-      </div>
-
-      <div class="totals">
-        <div>
-          <span class="lbl">Amount in words</span>
-          <div class="words" id="words"></div>
-        </div>
-        <div class="tot">
-          <div class="g"><span>Total ₦</span><span id="total">0</span></div>
-          <div><span>Adv. ₦</span><span>0</span></div>
-          <div class="g"><span>Bal. ₦</span><span id="bal">0</span></div>
-        </div>
-      </div>
-
-      <div class="fields">
-        <label>Your name<input id="name" autocomplete="name" /></label>
-        <label>Phone number<input id="phone" type="tel" inputmode="tel" autocomplete="tel" /></label>
-        <p class="wide lbl" style="margin: 10">
-          Please confirm goods are received in good condition, There will be
-          <strong>NO REFUND</strong> after Purchase. Thank you.
+        <p class="tagline">
+          Distributors of all kinds of biscuits such as Sumal Biscuits, Prime
+          Bisco, Ok Foods, Parle and Niger Biscuit. Wines and all kinds of
+          provisions.
         </p>
-        <label>Payment<select id="pay">
-            <option>Cash</option>
-            <option>Credit</option>
-          </select></label>
-      </div>
+        <div class="offices">
+          <div>
+            <b>HEAD OFFICE</b># 48 Douglas/Rotobi Street<br />Owerri, Imo
+            State.<br />Tel: 08036223908
+          </div>
+          <div style="text-align: right">
+            <b>BRANCH OFFICE</b>No 57 Royce Road,<br />Owerri, Imo State.<br />Tel:
+            08129200293
+          </div>
+        </div>
+        <span class="tag">CASH/CREDIT SALES INVOICE</span>
+        <p class="lead">
+          Choose the goods you want. They are added to your invoice, then you
+          set how many cartons of each (0 to 200) and get your invoice as a PDF.
+        </p>
+        <div class="pick" id="pick">
+          <span class="lbl">1. Choose your goods</span>
+          <button type="button" class="pick-btn" id="pickBtn" aria-expanded="false" aria-controls="pickMenu">
+            <span id="pickBtnText">Select products…</span>
+          </button>
+          <div class="pick-menu" id="pickMenu" hidden>
+            <div class="pick-search-wrap">
+              <input type="search" class="pick-search" id="pickSearch" placeholder="Search products…"
+                aria-label="Search products" />
+            </div>
+            <div class="pick-list" id="pickList" role="group" aria-label="Available products"></div>
+            <div class="pick-empty" id="pickEmpty" hidden>
+              No matching products
+            </div>
+            <div class="pick-foot">
+              <span id="pickCount">0 selected</span>
+              <button type="button" class="pick-done" id="pickDone">Done</button>
+            </div>
+          </div>
+        </div>
+        <span class="lbl" style="display: block; margin-bottom: 6px">2. Set the number of cartons on your invoice</span>
 
-      <div class="actions">
-        <button class="b" id="pdf" type="button">Get PDF invoice</button>
-        <button class="b alt" id="sendpic" type="button">
-          Send invoice picture on WhatsApp
-        </button>
-        <button class="b alt" id="reset" type="button">
-          Start a new order
-        </button>
-      </div>
-      <p class="msg" id="msg" role="alert"></p>
-      <p id="waRow" hidden>
-        <a class="b" id="wa" href="#" target="_blank" rel="noopener">Open Jakeo’s WhatsApp chat</a>
-      </p>
-      <img id="pic" alt="Your invoice picture" hidden style="max-width: 100%; border: 1px solid var(--rule)" />
-      <p class="fine">
-        Prices are per carton. Orders are picked up at the store. Jakeo
-        Limited confirms stock and credit terms before your goods are
-        released. Order no. <span id="ono"></span>
-      </p>
-      <p class="foot">Thanks for your patronage.</p>
+        <div class="tablewrap" id="list" role="group" aria-label="Products">
+          <div class="head">
+            <span>Description of goods</span><span style="text-align: center">Qty (0–100)</span><span class="r">Rate
+              (₦)</span><span class="r">Amount (₦)</span>
+          </div>
+          <div id="empty">
+            Your invoice is empty. Choose goods above to add them here.
+          </div>
+        </div>
+
+        <div class="totals">
+          <div>
+            <span class="lbl">Amount in words</span>
+            <div class="words" id="words"></div>
+          </div>
+          <div class="tot">
+            <div class="g"><span>Total ₦</span><span id="total">0</span></div>
+            <div><span>Adv. ₦</span><span>0</span></div>
+            <div class="g"><span>Bal. ₦</span><span id="bal">0</span></div>
+          </div>
+        </div>
+
+        <div class="fields">
+          <label>Your name<input id="name" autocomplete="name" /></label>
+          <label>Phone number<input id="phone" type="tel" inputmode="tel" autocomplete="tel" /></label>
+          <p class="wide lbl" style="margin: 10">
+            Please confirm goods are received in good condition, There will be
+            <strong>NO REFUND</strong> after Purchase. Thank you.
+          </p>
+          <label>Payment<select id="pay">
+              <option>Cash</option>
+              <option>Credit</option>
+            </select></label>
+        </div>
+
+        <div class="actions">
+          <button class="b" id="pdf" type="button">Get PDF invoice</button>
+          <button class="b alt" id="sendpic" type="button">
+            Send invoice picture on WhatsApp
+          </button>
+          <button class="b alt" id="reset" type="button">
+            Start a new order
+          </button>
+        </div>
+        <p class="msg" id="msg" role="alert"></p>
+        <p id="waRow" hidden>
+          <a class="b" id="wa" href="#" target="_blank" rel="noopener">Open Jakeo’s WhatsApp chat</a>
+        </p>
+        <img id="pic" alt="Your invoice picture" hidden style="max-width: 100%; border: 1px solid var(--rule)" />
+        <p class="fine">
+          Prices are per carton. Orders are picked up at the store. Jakeo
+          Limited confirms stock and credit terms before your goods are
+          released. Order no. <span id="ono"></span>
+        </p>
+        <p class="foot">Thanks for your patronage.</p>
       </section>
 
       <section class="page" id="page-lookup" hidden>
         <span class="tag">INVOICE REFERENCE CHECK</span>
         <p class="lead">
-          Enter an invoice reference code (for example <b>JKO-261209-1234</b>) to bring back the saved invoice for crosschecking.
+          Enter an invoice reference code (for example <b>JKO-261209-1234</b>) to bring back the saved invoice for
+          crosschecking.
         </p>
         <form class="lookup-bar" id="lookupForm">
           <input type="search" id="lookupInput" placeholder="Enter invoice reference code (e.g. JKO-...)"
@@ -1098,7 +1119,8 @@
           <form id="stockAuthForm">
             <label for="stockPassInput">Stock page password</label>
             <input type="password" id="stockPassInput" autocomplete="current-password" placeholder="Enter password" />
-            <label style="display: flex; align-items: center; gap: 6px; margin: 10px 0 14px; font-weight: 600; cursor: pointer">
+            <label
+              style="display: flex; align-items: center; gap: 6px; margin: 10px 0 14px; font-weight: 600; cursor: pointer">
               <input type="checkbox" id="stockShowPass" /> Show password
             </label>
             <button type="submit" class="b" style="width: 100%">Unlock Stock List</button>
@@ -1108,7 +1130,8 @@
 
         <div id="stockPanel" hidden>
           <p class="lead">
-            Enter the current number of cartons for each commodity. When an invoice is printed or saved, sold quantities are automatically subtracted here.
+            Enter the current number of cartons for each commodity. When an invoice is printed or saved, sold quantities
+            are automatically subtracted here.
           </p>
           <div class="stock-bar">
             <input type="search" id="stockSearch" placeholder="Search commodities…" aria-label="Search commodities" />
@@ -1116,8 +1139,10 @@
             <button type="button" class="b alt" id="stockLock">Lock page</button>
           </div>
           <form class="stock-pw-form" id="stockPwForm" hidden>
-            <label>New password<input type="password" id="stockNewPw" autocomplete="new-password" placeholder="At least 4 characters" /></label>
-            <label>Confirm password<input type="password" id="stockConfirmPw" autocomplete="new-password" placeholder="Repeat new password" /></label>
+            <label>New password<input type="password" id="stockNewPw" autocomplete="new-password"
+                placeholder="At least 4 characters" /></label>
+            <label>Confirm password<input type="password" id="stockConfirmPw" autocomplete="new-password"
+                placeholder="Repeat new password" /></label>
             <button type="submit" class="b">Save password</button>
             <button type="button" class="b alt" id="stockCancelPw">Cancel</button>
           </form>
@@ -1141,7 +1166,7 @@
     (function () {
       /* ===== Shop settings: edit these ===== */
       var SHOP = {
-        whatsapp: "2348036223908",
+        whatsapp: "08036223908",
         head: [
           "# 48 Douglas/Rotobi Street",
           "Owerri, Imo State.",
@@ -1308,20 +1333,45 @@
           toggle(i, false);
         });
         function set(v) {
+          var avail = availableForOrder(p.n),
+            limit = Math.min(MAXQ, avail);
+          if (avail <= 0) {
+            toggle(i, false);
+            msg(p.n + " is out of stock and cannot be purchased.", "bad");
+            return;
+          }
           v = Math.floor(Number(v));
           if (!isFinite(v) || v < 0) v = 0;
-          if (v > MAXQ) {
-            v = MAXQ;
-            msg(
-              "The most you can order of one item is " +
-              MAXQ +
-              " cartons. Contact us for more.",
-              "bad",
-            );
-          } else if ($("msg").textContent.indexOf("most you can") === 0)
+          if (v > limit) {
+            v = limit;
+            if (avail < MAXQ) {
+              msg(
+                "Only " +
+                avail +
+                " carton(s) of " +
+                p.n +
+                " available in stock.",
+                "bad",
+              );
+            } else {
+              msg(
+                "The most you can order of one item is " +
+                MAXQ +
+                " cartons. Contact us for more.",
+                "bad",
+              );
+            }
+          } else if (
+            $("msg").textContent.indexOf("most you can") === 0 ||
+            $("msg").textContent.indexOf("Only ") === 0 ||
+            $("msg").textContent.indexOf("is out of stock") !== -1
+          ) {
             msg("");
+          }
           qty[i] = v;
           inp.value = v;
+          inp.max = limit;
+          bs[1].disabled = v >= limit;
           calc();
         }
         inp.addEventListener("input", function () {
@@ -1340,6 +1390,62 @@
         rowEls.push(r);
       });
 
+      function availableForOrder(productName) {
+        var stock = loadStock(),
+          cur = Object.prototype.hasOwnProperty.call(stock, productName)
+            ? Math.max(0, Math.floor(Number(stock[productName]) || 0))
+            : 0;
+        var invs = loadInvoices(),
+          prev = orderNo ? invs[orderNo] : null;
+        if (prev && Array.isArray(prev.items)) {
+          prev.items.forEach(function (x) {
+            if (x.d === productName) {
+              cur += Math.max(0, Math.floor(Number(x.q) || 0));
+            }
+          });
+        }
+        return cur;
+      }
+      function syncInvoiceStock() {
+        var changed = false;
+        PRODUCTS.forEach(function (p, i) {
+          var avail = availableForOrder(p.n),
+            limit = Math.min(MAXQ, avail),
+            opt = opts[i],
+            sm = opt.querySelector("small"),
+            row = rowEls[i],
+            inp = row.querySelector("input"),
+            plusBtn = row.querySelectorAll(".step button")[1];
+          opt.disabled = avail <= 0;
+          if (avail <= 0) {
+            sm.className = "po-out";
+            sm.textContent = "Out of stock";
+            if (sel[i]) {
+              sel[i] = false;
+              qty[i] = 0;
+              row.hidden = true;
+              inp.value = 0;
+              opt.setAttribute("aria-pressed", "false");
+              changed = true;
+            }
+          } else {
+            sm.className = "";
+            sm.textContent = "₦" + naira(p.r) + " / carton · " + avail + " left";
+            inp.max = limit;
+            if (sel[i] && qty[i] > limit) {
+              qty[i] = limit;
+              inp.value = limit;
+              changed = true;
+            }
+            plusBtn.disabled = qty[i] >= limit;
+          }
+        });
+        if (changed) {
+          $("empty").hidden = sel.some(Boolean);
+          updatePickLabel();
+          calc();
+        }
+      }
       function updatePickLabel() {
         var count = sel.filter(Boolean).length;
         $("pickCount").textContent = count + " selected";
@@ -1348,6 +1454,7 @@
           : "Select products…";
       }
       function openPicker(open) {
+        if (open) syncInvoiceStock();
         $("pickMenu").hidden = !open;
         $("pickBtn").setAttribute("aria-expanded", open ? "true" : "false");
         if (open) $("pickSearch").focus();
@@ -1363,10 +1470,24 @@
         $("pickEmpty").hidden = shown > 0;
       }
       function toggle(i, on) {
+        if (on) {
+          var avail = availableForOrder(PRODUCTS[i].n);
+          if (avail <= 0) {
+            msg(PRODUCTS[i].n + " is out of stock and cannot be purchased.", "bad");
+            return;
+          }
+        }
         sel[i] = on;
         qty[i] = on ? 1 : 0;
         rowEls[i].hidden = !on;
-        rowEls[i].querySelector("input").value = qty[i];
+        var inp = rowEls[i].querySelector("input"),
+          plusBtn = rowEls[i].querySelectorAll(".step button")[1];
+        inp.value = qty[i];
+        if (on) {
+          var limit = Math.min(MAXQ, availableForOrder(PRODUCTS[i].n));
+          inp.max = limit;
+          plusBtn.disabled = qty[i] >= limit;
+        }
         opts[i].setAttribute("aria-pressed", on ? "true" : "false");
         $("empty").hidden = sel.some(Boolean);
         updatePickLabel();
@@ -1455,6 +1576,20 @@
       function check(o) {
         if (!o.items.length)
           return "Choose at least one item and set its cartons before you continue.";
+        for (var k = 0; k < o.items.length; k++) {
+          var it = o.items[k],
+            avail = availableForOrder(it.d);
+          if (avail <= 0)
+            return it.d + " is out of stock and cannot be purchased.";
+          if (it.q > avail)
+            return (
+              "Only " +
+              avail +
+              " carton(s) of " +
+              it.d +
+              " available in stock."
+            );
+        }
         if (!o.name) return "Enter your name.";
         if (!/[0-9]{7,}/.test(o.phone.replace(/\s/g, "")))
           return "Enter a phone number we can reach you on.";
@@ -2054,6 +2189,7 @@
         msg("");
         $("waRow").hidden = true;
         $("pic").hidden = true;
+        syncInvoiceStock();
         calc();
       });
 
@@ -2143,6 +2279,7 @@
         saveInvoices(invs);
         saveStock(stock);
         renderStock();
+        syncInvoiceStock();
       }
 
       /* ----- navigation ----- */
@@ -2167,6 +2304,7 @@
           }
         });
         openPicker(false);
+        if (name === "invoice") syncInvoiceStock();
         if (name === "stock" && stockUnlocked) renderStock();
         if (!skipHash && location.hash !== "#" + name) {
           try {
@@ -2286,6 +2424,7 @@
         stock[productName] = val;
         saveStock(stock);
         renderStock();
+        syncInvoiceStock();
         stockMsg("Stock updated (" + productName + ": " + val + " cartons).", "good");
       }
 
@@ -2404,8 +2543,16 @@
         stockMsg("Stock page password updated.", "good");
       });
 
+      window.addEventListener("storage", function (e) {
+        if (e.key === STK_KEY || e.key === INV_KEY) {
+          syncInvoiceStock();
+          if (stockUnlocked) renderStock();
+        }
+      });
+
       orderNo = newOrderNo();
       $("ono").textContent = orderNo;
+      syncInvoiceStock();
       calc();
       showPage((location.hash || "").replace("#", ""), true);
     })();
