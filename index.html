@@ -638,6 +638,33 @@
       color: var(--paper);
     }
 
+    .sync-bar {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      border: 1px solid var(--rule);
+      background: var(--soft);
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+    }
+
+    .sync-bar.ok {
+      color: var(--ok);
+    }
+
+    .sync-bar.bad {
+      color: var(--red);
+    }
+
+    .sync-bar[hidden] {
+      display: none;
+    }
+
     .page[hidden] {
       display: none;
     }
@@ -951,6 +978,10 @@
       <button type="button" class="nav-btn" data-page="lookup">Check Reference</button>
       <button type="button" class="nav-btn" data-page="stock">Stock List</button>
     </nav>
+    <div class="sync-bar" id="syncBar" hidden>
+      <span id="syncText"></span>
+      <button type="button" class="lk" id="syncRetry" style="color: var(--ink)" hidden>Sync now</button>
+    </div>
     <div class="sheet">
       <div class="brand">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 140" role="img" aria-label="JAKEO LIMITED logo">
@@ -1135,6 +1166,7 @@
           </p>
           <div class="stock-bar">
             <input type="search" id="stockSearch" placeholder="Search commodities…" aria-label="Search commodities" />
+            <button type="button" class="b alt" id="stockRefresh">Refresh</button>
             <button type="button" class="b alt" id="stockTogglePw">Change password</button>
             <button type="button" class="b alt" id="stockLock">Lock page</button>
           </div>
@@ -1178,6 +1210,7 @@
           "Tel: 08129200293",
         ],
         stockPass: "jakeo123",
+        firebaseUrl: "https://jakeo-ltd-634a4-default-rtdb.europe-west1.firebasedatabase.app/",
       };
       var PRODUCTS = [
         { n: "fab choco x48", r: 9100 },
@@ -1833,55 +1866,65 @@
           msg(e, "bad");
           return;
         }
-        msg("");
-        function fallback() {
-          recordInvoiceAndDeductStock(o);
-          printHTML(o);
-          msg(
-            "In the print window, choose Save as PDF as the printer.",
-            "good",
-          );
-          setTimeout(function () {
-            try {
-              window.print();
-            } catch (x) {
-              msg("Printing is not available here.", "bad");
-            }
-          }, 100);
-        }
-        if (!window.jspdf) {
-          fallback();
-          return;
-        }
-        var blob;
-        try {
-          blob = buildPDF(o);
-        } catch (x) {
-          fallback();
-          return;
-        }
-        if (!dl) {
-          fallback();
-          return;
-        }
-        dl.save({ filename: "Jakeo-Invoice-" + o.no + ".pdf", data: blob })
-          .then(function () {
-            recordInvoiceAndDeductStock(o);
-            msg(
-              "Invoice " +
-              o.no +
-              " saved. Send your order on WhatsApp so we can confirm it.",
-              "good",
-            );
-          })
-          .catch(function (er) {
-            if (er && er.code === "declined")
+        var btn = $("pdf");
+        btn.disabled = true;
+        msg(isCloud() ? "Checking stock & saving invoice…" : "", isCloud() ? "good" : "");
+        commitOrder(o).then(
+          function () {
+            btn.disabled = false;
+            msg("");
+            function fallback() {
+              printHTML(o);
               msg(
-                "Download cancelled. Press Get PDF invoice to try again.",
-                "bad",
+                "In the print window, choose Save as PDF as the printer.",
+                "good",
               );
-            else fallback();
-          });
+              setTimeout(function () {
+                try {
+                  window.print();
+                } catch (x) {
+                  msg("Printing is not available here.", "bad");
+                }
+              }, 100);
+            }
+            if (!window.jspdf) {
+              fallback();
+              return;
+            }
+            var blob;
+            try {
+              blob = buildPDF(o);
+            } catch (x) {
+              fallback();
+              return;
+            }
+            if (!dl) {
+              fallback();
+              return;
+            }
+            dl.save({ filename: "Jakeo-Invoice-" + o.no + ".pdf", data: blob })
+              .then(function () {
+                msg(
+                  "Invoice " +
+                  o.no +
+                  " saved. Send your order on WhatsApp so we can confirm it.",
+                  "good",
+                );
+              })
+              .catch(function (er) {
+                if (er && er.code === "declined")
+                  msg(
+                    "Download cancelled. Press Get PDF invoice to try again.",
+                    "bad",
+                  );
+                else fallback();
+              });
+          },
+          function (err) {
+            btn.disabled = false;
+            msg((err && err.message) || "Could not verify stock. Please try again.", "bad");
+          },
+        );
       });
       $("wa").addEventListener("click", function () {
         msg(
@@ -2073,7 +2116,6 @@
       }
       function picFallback(cv, o, b) {
         var done = function () {
-          recordInvoiceAndDeductStock(o);
           msg(
             "Picture saved. Now open the WhatsApp chat below and attach it.",
             "good",
@@ -2081,7 +2123,6 @@
           showLink();
         };
         var manual = function () {
-          recordInvoiceAndDeductStock(o);
           $("pic").src = cv.toDataURL("image/png");
           $("pic").hidden = false;
           msg(
@@ -2112,63 +2153,74 @@
           msg(e, "bad");
           return;
         }
-        msg("");
-        var cv;
-        try {
-          cv = drawInvoice(o);
-        } catch (x) {
-          msg(
-            "Could not make the picture. Use Get PDF invoice instead.",
-            "bad",
-          );
-          return;
-        }
-        cv.toBlob(function (b) {
-          if (!b) {
-            msg(
-              "Could not make the picture. Use Get PDF invoice instead.",
-              "bad",
-            );
-            return;
-          }
-          var file = null;
-          try {
-            file = new File([b], "Jakeo-Invoice-" + o.no + ".png", {
-              type: "image/png",
-            });
-          } catch (x) { }
-          if (
-            file &&
-            navigator.canShare &&
-            navigator.canShare({ files: [file] }) &&
-            navigator.share
-          ) {
-            navigator
-              .share({
-                files: [file],
-                title: "Jakeo Limited order " + o.no,
-                text:
-                  "Order " +
-                  o.no +
-                  " for Jakeo Limited. Total N" +
-                  naira(o.total) +
-                  ". I will pick up at the store.",
-              })
-              .then(function () {
-                recordInvoiceAndDeductStock(o);
+        var btn = $("sendpic");
+        btn.disabled = true;
+        msg(isCloud() ? "Checking stock & saving invoice…" : "", isCloud() ? "good" : "");
+        commitOrder(o).then(
+          function () {
+            btn.disabled = false;
+            msg("");
+            var cv;
+            try {
+              cv = drawInvoice(o);
+            } catch (x) {
+              msg(
+                "Could not make the picture. Use Get PDF invoice instead.",
+                "bad",
+              );
+              return;
+            }
+            cv.toBlob(function (b) {
+              if (!b) {
                 msg(
-                  "Shared. If you did not pick Jakeo’s chat, open it below and attach the picture.",
-                  "good",
+                  "Could not make the picture. Use Get PDF invoice instead.",
+                  "bad",
                 );
-                showLink();
-              })
-              .catch(function (er) {
-                if (er && er.name === "AbortError") {
-                  msg("Sharing cancelled.", "bad");
-                } else picFallback(cv, o, b);
-              });
-          } else picFallback(cv, o, b);
-        }, "image/png");
+                return;
+              }
+              var file = null;
+              try {
+                file = new File([b], "Jakeo-Invoice-" + o.no + ".png", {
+                  type: "image/png",
+                });
+              } catch (x) { }
+              if (
+                file &&
+                navigator.canShare &&
+                navigator.canShare({ files: [file] }) &&
+                navigator.share
+              ) {
+                navigator
+                  .share({
+                    files: [file],
+                    title: "Jakeo Limited order " + o.no,
+                    text:
+                      "Order " +
+                      o.no +
+                      " for Jakeo Limited. Total N" +
+                      naira(o.total) +
+                      ". I will pick up at the store.",
+                  })
+                  .then(function () {
+                    msg(
+                      "Shared. If you did not pick Jakeo’s chat, open it below and attach the picture.",
+                      "good",
+                    );
+                    showLink();
+                  })
+                  .catch(function (er) {
+                    if (er && er.name === "AbortError") {
+                      msg("Sharing cancelled.", "bad");
+                    } else picFallback(cv, o, b);
+                  });
+              } else picFallback(cv, o, b);
+            }, "image/png");
+          },
+          function (err) {
+            btn.disabled = false;
+            msg((err && err.message) || "Could not verify stock. Please try again.", "bad");
+          },
+        );
       }
       $("sendpic").addEventListener("click", sendPic);
       $("reset").addEventListener("click", function () {
@@ -2193,10 +2245,65 @@
         calc();
       });
 
-      /* ----- persistence, navigation, reference lookup & stock ----- */
+      /* ----- persistence, cloud database (Firebase RTDB), navigation, reference lookup & stock ----- */
       var INV_KEY = "jakeo_invoices_v1",
         STK_KEY = "jakeo_stock_v1",
         PW_KEY = "jakeo_stock_pw_v1";
+
+      function dbBase() {
+        return String(SHOP.firebaseUrl || "").trim().replace(/\/+$/, "");
+      }
+      function isCloud() {
+        return /^https?:\/\//i.test(dbBase());
+      }
+      function fbKey(name) {
+        return encodeURIComponent(String(name)).replace(/\./g, "%2E");
+      }
+      function decodeFbKey(k) {
+        try {
+          return decodeURIComponent(k);
+        } catch (e) {
+          return k;
+        }
+      }
+      function setSyncBar(text, kind, showRetry) {
+        var bar = $("syncBar");
+        if (!text) {
+          bar.hidden = true;
+          return;
+        }
+        bar.hidden = false;
+        bar.className = "sync-bar" + (kind ? " " + kind : "");
+        $("syncText").textContent = text;
+        $("syncRetry").hidden = !showRetry;
+      }
+      function fbReq(path, opt) {
+        opt = opt || {};
+        var url = dbBase() + path + ".json";
+        return fetch(url, {
+          method: opt.method || "GET",
+          headers:
+            opt.headers ||
+            (opt.body !== undefined ? { "Content-Type": "application/json" } : {}),
+          body: opt.body !== undefined ? JSON.stringify(opt.body) : undefined,
+          cache: "no-store",
+        }).then(function (res) {
+          if (!res.ok) {
+            var err = new Error("Database error (" + res.status + ")");
+            err.status = res.status;
+            throw err;
+          }
+          return res.json();
+        });
+      }
+      function decodeStockMap(raw) {
+        var out = {};
+        if (!raw || typeof raw !== "object") return out;
+        Object.keys(raw).forEach(function (k) {
+          out[decodeFbKey(k)] = Math.max(0, Math.floor(Number(raw[k]) || 0));
+        });
+        return out;
+      }
 
       function readJSON(k, fb) {
         try {
@@ -2245,7 +2352,23 @@
         }
       }
 
-      function recordInvoiceAndDeductStock(o) {
+      function buildInvoiceRecord(o) {
+        return {
+          no: o.no,
+          date: o.date,
+          name: o.name,
+          phone: o.phone,
+          addr: o.addr,
+          pay: o.pay,
+          items: o.items.map(function (x) {
+            return { q: x.q, d: x.d, r: x.r, a: x.a };
+          }),
+          total: o.total,
+          savedAt: new Date().toISOString(),
+        };
+      }
+
+      function recordInvoiceAndDeductStockLocal(o) {
         if (!o || !o.no || !o.items || !o.items.length) return;
         var invs = loadInvoices(),
           prev = invs[o.no],
@@ -2263,23 +2386,114 @@
             : 0;
           stock[x.d] = Math.max(0, cur - Number(x.q || 0));
         });
-        invs[o.no] = {
-          no: o.no,
-          date: o.date,
-          name: o.name,
-          phone: o.phone,
-          addr: o.addr,
-          pay: o.pay,
-          items: o.items.map(function (x) {
-            return { q: x.q, d: x.d, r: x.r, a: x.a };
-          }),
-          total: o.total,
-          savedAt: new Date().toISOString(),
-        };
+        invs[o.no] = buildInvoiceRecord(o);
         saveInvoices(invs);
         saveStock(stock);
         renderStock();
         syncInvoiceStock();
+      }
+
+      function refreshCloudStock() {
+        if (!isCloud()) {
+          setSyncBar(
+            "Local device only — paste your Firebase Realtime Database URL into SHOP.firebaseUrl in index.html to sync across devices.",
+            "",
+            false,
+          );
+          return Promise.resolve(loadStock());
+        }
+        setSyncBar("Syncing stock with cloud database…", "", false);
+        return fbReq("/stock").then(
+          function (raw) {
+            var stock = decodeStockMap(raw);
+            saveStock(stock);
+            renderStock();
+            syncInvoiceStock();
+            setSyncBar("Cloud database connected", "ok", true);
+            return stock;
+          },
+          function (err) {
+            setSyncBar(
+              "Could not reach cloud database (" +
+              ((err && err.message) || "network error") +
+              ").",
+              "bad",
+              true,
+            );
+            return loadStock();
+          },
+        );
+      }
+
+      function commitOrder(o) {
+        if (!o || !o.no || !o.items || !o.items.length) {
+          return Promise.reject(new Error("Your invoice is empty."));
+        }
+        if (!isCloud()) {
+          recordInvoiceAndDeductStockLocal(o);
+          return Promise.resolve();
+        }
+        return Promise.all([
+          fbReq("/stock"),
+          fbReq("/invoices/" + encodeURIComponent(o.no)),
+        ]).then(function (res) {
+          var stock = decodeStockMap(res[0]),
+            prev = res[1];
+          saveStock(stock);
+          var working = {};
+          Object.keys(stock).forEach(function (k) {
+            working[k] = stock[k];
+          });
+          if (prev && Array.isArray(prev.items)) {
+            prev.items.forEach(function (x) {
+              working[x.d] = Math.max(
+                0,
+                Number(working[x.d] || 0) + Number(x.q || 0),
+              );
+            });
+          }
+          for (var i = 0; i < o.items.length; i++) {
+            var it = o.items[i],
+              avail = Math.max(0, Math.floor(Number(working[it.d] || 0)));
+            if (avail <= 0) {
+              syncInvoiceStock();
+              throw new Error(it.d + " is out of stock and cannot be purchased.");
+            }
+            if (it.q > avail) {
+              syncInvoiceStock();
+              throw new Error(
+                "Only " + avail + " carton(s) of " + it.d + " available in stock.",
+              );
+            }
+          }
+          var patch = {};
+          if (prev && Array.isArray(prev.items)) {
+            prev.items.forEach(function (x) {
+              patch[fbKey(x.d)] = working[x.d];
+            });
+          }
+          o.items.forEach(function (x) {
+            var nextVal = Math.max(0, Number(working[x.d] || 0) - Number(x.q || 0));
+            working[x.d] = nextVal;
+            patch[fbKey(x.d)] = nextVal;
+          });
+          var invRec = buildInvoiceRecord(o);
+          return Promise.all([
+            fbReq("/stock", { method: "PATCH", body: patch }),
+            fbReq("/invoices/" + encodeURIComponent(o.no), {
+              method: "PUT",
+              body: invRec,
+            }),
+          ]).then(function () {
+            var invs = loadInvoices();
+            invs[o.no] = invRec;
+            saveInvoices(invs);
+            saveStock(working);
+            renderStock();
+            syncInvoiceStock();
+            setSyncBar("Cloud database connected", "ok", true);
+          });
+        });
       }
 
       /* ----- navigation ----- */
@@ -2304,8 +2518,14 @@
           }
         });
         openPicker(false);
-        if (name === "invoice") syncInvoiceStock();
-        if (name === "stock" && stockUnlocked) renderStock();
+        if (name === "invoice") {
+          syncInvoiceStock();
+          if (isCloud()) refreshCloudStock();
+        }
+        if (name === "stock" && stockUnlocked) {
+          renderStock();
+          if (isCloud()) refreshCloudStock();
+        }
         if (!skipHash && location.hash !== "#" + name) {
           try {
             history.replaceState(null, "", "#" + name);
@@ -2321,6 +2541,9 @@
       });
       window.addEventListener("hashchange", function () {
         showPage((location.hash || "").replace("#", ""), true);
+      });
+      $("syncRetry").addEventListener("click", function () {
+        refreshCloudStock();
       });
 
       /* ----- invoice reference lookup ----- */
@@ -2356,15 +2579,7 @@
         $("lookupWords").textContent = nairaWords(inv.total);
         $("lookupResult").hidden = false;
       }
-      $("lookupForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        var q = $("lookupInput").value.trim().toUpperCase();
-        if (!q) {
-          $("lookupResult").hidden = true;
-          currentLookupInv = null;
-          lookupMsg("Enter an invoice reference code to search.", "bad");
-          return;
-        }
+      function findLocalInvoice(q) {
         var invs = loadInvoices(),
           found = invs[q] || null;
         if (!found) {
@@ -2376,17 +2591,69 @@
             return false;
           });
         }
-        if (!found) {
+        return found;
+      }
+      $("lookupForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var q = $("lookupInput").value.trim().toUpperCase();
+        if (!q) {
           $("lookupResult").hidden = true;
           currentLookupInv = null;
-          lookupMsg(
-            'No invoice found for reference "' + q + '". Check the code and ensure it was generated on this device.',
-            "bad",
-          );
+          lookupMsg("Enter an invoice reference code to search.", "bad");
           return;
         }
-        lookupMsg("Invoice found for " + found.no + ".", "good");
-        renderLookup(found);
+        if (!isCloud()) {
+          var localFound = findLocalInvoice(q);
+          if (!localFound) {
+            $("lookupResult").hidden = true;
+            currentLookupInv = null;
+            lookupMsg(
+              'No invoice found for reference "' + q + '" on this device.',
+              "bad",
+            );
+            return;
+          }
+          lookupMsg("Invoice found for " + localFound.no + ".", "good");
+          renderLookup(localFound);
+          return;
+        }
+        var btn = $("lookupForm").querySelector("button[type='submit']");
+        btn.disabled = true;
+        lookupMsg("Searching cloud database…", "good");
+        fbReq("/invoices/" + encodeURIComponent(q)).then(
+          function (found) {
+            btn.disabled = false;
+            if (!found || !found.no) {
+              $("lookupResult").hidden = true;
+              currentLookupInv = null;
+              lookupMsg('No invoice found for reference "' + q + '".', "bad");
+              return;
+            }
+            var invs = loadInvoices();
+            invs[found.no] = found;
+            saveInvoices(invs);
+            lookupMsg("Invoice found for " + found.no + ".", "good");
+            renderLookup(found);
+          },
+          function () {
+            btn.disabled = false;
+            var cached = findLocalInvoice(q);
+            if (cached) {
+              lookupMsg(
+                "Offline — showing cached invoice for " + cached.no + ".",
+                "good",
+              );
+              renderLookup(cached);
+            } else {
+              $("lookupResult").hidden = true;
+              currentLookupInv = null;
+              lookupMsg(
+                "Could not reach cloud database. Check your internet connection.",
+                "bad",
+              );
+            }
+          },
+        );
       });
       $("lookupPrint").addEventListener("click", function () {
         if (!currentLookupInv) return;
@@ -2417,15 +2684,44 @@
         if (n <= 5) return { cls: "low", text: "Low stock" };
         return { cls: "ok", text: "In stock" };
       }
-      function setStockValue(productName, val) {
+      function setStockValue(productName, val, skipIfSame) {
         val = Math.floor(Number(val));
         if (!isFinite(val) || val < 0) val = 0;
         var stock = loadStock();
+        if (
+          skipIfSame &&
+          Object.prototype.hasOwnProperty.call(stock, productName) &&
+          Number(stock[productName]) === val
+        ) {
+          return;
+        }
         stock[productName] = val;
         saveStock(stock);
         renderStock();
         syncInvoiceStock();
-        stockMsg("Stock updated (" + productName + ": " + val + " cartons).", "good");
+        if (!isCloud()) {
+          stockMsg("Stock updated (" + productName + ": " + val + " cartons).", "good");
+          return;
+        }
+        stockMsg("Saving " + productName + " to cloud database…", "good");
+        fbReq("/stock/" + fbKey(productName), {
+          method: "PUT",
+          body: val,
+        }).then(
+          function () {
+            stockMsg(
+              "Saved to database (" + productName + ": " + val + " cartons).",
+              "good",
+            );
+            setSyncBar("Cloud database connected", "ok", true);
+          },
+          function () {
+            stockMsg(
+              "Saved locally, but failed to reach cloud database. Check connection.",
+              "bad",
+            );
+          },
+        );
       }
 
       PRODUCTS.forEach(function (p) {
@@ -2446,18 +2742,18 @@
         var inp = r.querySelector("input"),
           bs = r.querySelectorAll(".step button");
         inp.addEventListener("change", function () {
-          setStockValue(p.n, inp.value);
+          setStockValue(p.n, inp.value, true);
         });
         inp.addEventListener("blur", function () {
-          setStockValue(p.n, inp.value);
+          setStockValue(p.n, inp.value, true);
         });
         bs[0].addEventListener("click", function () {
           var cur = Math.floor(Number(inp.value) || 0);
-          setStockValue(p.n, Math.max(0, cur - 1));
+          setStockValue(p.n, Math.max(0, cur - 1), false);
         });
         bs[1].addEventListener("click", function () {
           var cur = Math.floor(Number(inp.value) || 0);
-          setStockValue(p.n, cur + 1);
+          setStockValue(p.n, cur + 1, false);
         });
         $("stockList").appendChild(r);
         stockRowEls.push({ el: r, name: p.n, inp: inp, badge: r.querySelector(".stock-badge") });
@@ -2491,21 +2787,56 @@
         });
       }
       $("stockSearch").addEventListener("input", filterStock);
+      $("stockRefresh").addEventListener("click", function () {
+        if (!isCloud()) {
+          renderStock();
+          stockMsg("Refreshed local stock.", "good");
+          return;
+        }
+        stockMsg("Refreshing from cloud database…", "good");
+        refreshCloudStock().then(function () {
+          stockMsg("Stock synced with cloud database.", "good");
+        });
+      });
       $("stockShowPass").addEventListener("change", function () {
         $("stockPassInput").type = $("stockShowPass").checked ? "text" : "password";
       });
       $("stockAuthForm").addEventListener("submit", function (e) {
         e.preventDefault();
-        if ($("stockPassInput").value === getStockPw()) {
-          stockUnlocked = true;
-          $("stockPassInput").value = "";
-          stockAuthMsg("");
-          $("stockGate").hidden = true;
-          $("stockPanel").hidden = false;
-          renderStock();
-        } else {
-          stockAuthMsg("Incorrect password. Please try again.", "bad");
+        var entered = $("stockPassInput").value;
+        function finishAuth(expected) {
+          if (entered === expected) {
+            stockUnlocked = true;
+            $("stockPassInput").value = "";
+            stockAuthMsg("");
+            $("stockGate").hidden = true;
+            $("stockPanel").hidden = false;
+            renderStock();
+            if (isCloud()) refreshCloudStock();
+          } else {
+            stockAuthMsg("Incorrect password. Please try again.", "bad");
+          }
         }
+        if (!isCloud()) {
+          finishAuth(getStockPw());
+          return;
+        }
+        var btn = $("stockAuthForm").querySelector("button[type='submit']");
+        btn.disabled = true;
+        stockAuthMsg("Checking password…", "good");
+        fbReq("/settings/stockPass").then(
+          function (cloudPw) {
+            btn.disabled = false;
+            var expected =
+              cloudPw && typeof cloudPw === "string" ? cloudPw : SHOP.stockPass;
+            setStockPw(expected);
+            finishAuth(expected);
+          },
+          function () {
+            btn.disabled = false;
+            finishAuth(getStockPw());
+          },
+        );
       });
       $("stockLock").addEventListener("click", function () {
         stockUnlocked = false;
@@ -2540,7 +2871,22 @@
         $("stockNewPw").value = "";
         $("stockConfirmPw").value = "";
         $("stockPwForm").hidden = true;
-        stockMsg("Stock page password updated.", "good");
+        if (!isCloud()) {
+          stockMsg("Stock page password updated.", "good");
+          return;
+        }
+        stockMsg("Updating password in cloud database…", "good");
+        fbReq("/settings/stockPass", { method: "PUT", body: np }).then(
+          function () {
+            stockMsg("Stock page password updated across all devices.", "good");
+          },
+          function () {
+            stockMsg(
+              "Password saved locally, but failed to update cloud database.",
+              "bad",
+            );
+          },
+        );
       });
 
       window.addEventListener("storage", function (e) {
@@ -2555,6 +2901,7 @@
       syncInvoiceStock();
       calc();
       showPage((location.hash || "").replace("#", ""), true);
+      refreshCloudStock();
     })();
   </script>
 </body>
