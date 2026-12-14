@@ -2904,6 +2904,30 @@
       refreshCloudStock();
     })();
   </script>
+  <script type="module">
+    // Import the functions you need from the SDKs you need
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
+    // TODO: Add SDKs for Firebase products that you want to use
+    // https://firebase.google.com/docs/web/setup#available-libraries
+
+    // Your web app's Firebase configuration
+    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+    const firebaseConfig = {
+      apiKey: "AIzaSyDnaWiusqhwLoMubLFE5HurpSx3Y6VzDmU",
+      authDomain: "jakeo-ltd-634a4.firebaseapp.com",
+      databaseURL: "https://jakeo-ltd-634a4-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "jakeo-ltd-634a4",
+      storageBucket: "jakeo-ltd-634a4.firebasestorage.app",
+      messagingSenderId: "436254822791",
+      appId: "1:436254822791:web:3ca79a6339409569cf0322",
+      measurementId: "G-XTG1PH19NR"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+  </script>
 </body>
 
 </html>
