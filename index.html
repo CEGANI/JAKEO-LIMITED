@@ -771,6 +771,7 @@
       margin-bottom: 6px;
     }
 
+    .stock-gate input[type="email"],
     .stock-gate input[type="password"],
     .stock-gate input[type="text"],
     .stock-pw-form input {
@@ -1103,40 +1104,64 @@
 
       <section class="page" id="page-lookup" hidden>
         <span class="tag">INVOICE REFERENCE CHECK</span>
-        <p class="lead">
-          Enter an invoice reference code (for example <b>JKO-261209-1234</b>) to bring back the saved invoice for
-          crosschecking.
-        </p>
-        <form class="lookup-bar" id="lookupForm">
-          <input type="search" id="lookupInput" placeholder="Enter invoice reference code (e.g. JKO-...)"
-            aria-label="Invoice reference code" autocomplete="off" />
-          <button type="submit" class="b">Search invoice</button>
-        </form>
-        <p class="msg" id="lookupMsg" role="alert"></p>
-        <div class="lookup-card" id="lookupResult" hidden>
-          <div class="lookup-meta" id="lookupMeta"></div>
-          <div class="tablewrap">
-            <div class="lookup-head">
-              <span style="text-align: center">Qty</span>
-              <span>Description of goods</span>
-              <span class="r">Rate (₦)</span>
-              <span class="r">Amount (₦)</span>
-            </div>
-            <div id="lookupItems"></div>
+        <div class="stock-gate" id="lookupGate">
+          <p class="lead" style="margin-bottom: 12px">
+            Sign in with your staff email and password to look up customer invoices.
+          </p>
+          <form id="lookupAuthForm">
+            <label for="lookupEmailInput">Staff email</label>
+            <input type="email" id="lookupEmailInput" autocomplete="email" placeholder="staff@example.com" required />
+            <label for="lookupPassInput" style="margin-top: 10px">Password</label>
+            <input type="password" id="lookupPassInput" autocomplete="current-password" placeholder="Enter password" required />
+            <label
+              style="display: flex; align-items: center; gap: 6px; margin: 10px 0 14px; font-weight: 600; cursor: pointer">
+              <input type="checkbox" id="lookupShowPass" /> Show password
+            </label>
+            <button type="submit" class="b" style="width: 100%">Sign In to Check Reference</button>
+          </form>
+          <p class="msg" id="lookupAuthMsg" role="alert"></p>
+        </div>
+
+        <div id="lookupPanel" hidden>
+          <div class="stock-bar" style="margin-top: 0">
+            <span class="lbl" id="lookupStaffInfo"></span>
+            <button type="button" class="b alt" id="lookupLock">Sign out</button>
           </div>
-          <div class="totals" style="margin-bottom: 8px">
-            <div>
-              <span class="lbl">Amount in words</span>
-              <div class="words" id="lookupWords"></div>
+          <p class="lead">
+            Enter an invoice reference code (for example <b>JKO-261209-1234</b>) to bring back the saved invoice for
+            crosschecking.
+          </p>
+          <form class="lookup-bar" id="lookupForm">
+            <input type="search" id="lookupInput" placeholder="Enter invoice reference code (e.g. JKO-...)"
+              aria-label="Invoice reference code" autocomplete="off" />
+            <button type="submit" class="b">Search invoice</button>
+          </form>
+          <p class="msg" id="lookupMsg" role="alert"></p>
+          <div class="lookup-card" id="lookupResult" hidden>
+            <div class="lookup-meta" id="lookupMeta"></div>
+            <div class="tablewrap">
+              <div class="lookup-head">
+                <span style="text-align: center">Qty</span>
+                <span>Description of goods</span>
+                <span class="r">Rate (₦)</span>
+                <span class="r">Amount (₦)</span>
+              </div>
+              <div id="lookupItems"></div>
             </div>
-            <div class="tot">
-              <div class="g"><span>Total ₦</span><span id="lookupTotal">0</span></div>
-              <div><span>Adv. ₦</span><span>0</span></div>
-              <div class="g"><span>Bal. ₦</span><span id="lookupBal">0</span></div>
+            <div class="totals" style="margin-bottom: 8px">
+              <div>
+                <span class="lbl">Amount in words</span>
+                <div class="words" id="lookupWords"></div>
+              </div>
+              <div class="tot">
+                <div class="g"><span>Total ₦</span><span id="lookupTotal">0</span></div>
+                <div><span>Adv. ₦</span><span>0</span></div>
+                <div class="g"><span>Bal. ₦</span><span id="lookupBal">0</span></div>
+              </div>
             </div>
-          </div>
-          <div class="actions">
-            <button type="button" class="b" id="lookupPrint">Print / Save PDF copy</button>
+            <div class="actions">
+              <button type="button" class="b" id="lookupPrint">Print / Save PDF copy</button>
+            </div>
           </div>
         </div>
       </section>
@@ -1145,16 +1170,18 @@
         <span class="tag">STOCK CHECKING LIST</span>
         <div class="stock-gate" id="stockGate">
           <p class="lead" style="margin-bottom: 12px">
-            Enter the password to access and update the stock list.
+            Sign in with your staff email and password to access and update the stock list.
           </p>
           <form id="stockAuthForm">
-            <label for="stockPassInput">Stock page password</label>
-            <input type="password" id="stockPassInput" autocomplete="current-password" placeholder="Enter password" />
+            <label for="stockEmailInput">Staff email</label>
+            <input type="email" id="stockEmailInput" autocomplete="email" placeholder="staff@example.com" required />
+            <label for="stockPassInput" style="margin-top: 10px">Password</label>
+            <input type="password" id="stockPassInput" autocomplete="current-password" placeholder="Enter password" required />
             <label
               style="display: flex; align-items: center; gap: 6px; margin: 10px 0 14px; font-weight: 600; cursor: pointer">
               <input type="checkbox" id="stockShowPass" /> Show password
             </label>
-            <button type="submit" class="b" style="width: 100%">Unlock Stock List</button>
+            <button type="submit" class="b" style="width: 100%">Sign In to Stock List</button>
           </form>
           <p class="msg" id="stockAuthMsg" role="alert"></p>
         </div>
@@ -1168,11 +1195,11 @@
             <input type="search" id="stockSearch" placeholder="Search commodities…" aria-label="Search commodities" />
             <button type="button" class="b alt" id="stockRefresh">Refresh</button>
             <button type="button" class="b alt" id="stockTogglePw">Change password</button>
-            <button type="button" class="b alt" id="stockLock">Lock page</button>
+            <button type="button" class="b alt" id="stockLock">Sign out</button>
           </div>
           <form class="stock-pw-form" id="stockPwForm" hidden>
             <label>New password<input type="password" id="stockNewPw" autocomplete="new-password"
-                placeholder="At least 4 characters" /></label>
+                placeholder="At least 6 characters" /></label>
             <label>Confirm password<input type="password" id="stockConfirmPw" autocomplete="new-password"
                 placeholder="Repeat new password" /></label>
             <button type="submit" class="b">Save password</button>
@@ -1209,8 +1236,8 @@
           "Owerri, Imo State.",
           "Tel: 08129200293",
         ],
-        stockPass: "jakeo123",
         firebaseUrl: "https://jakeo-ltd-634a4-default-rtdb.europe-west1.firebasedatabase.app/",
+        firebaseApiKey: "AIzaSyDnaWiusqhwLoMubLFE5HurpSx3Y6VzDmU",
       };
       var PRODUCTS = [
         { n: "fab choco x48", r: 9100 },
@@ -2238,6 +2265,9 @@
         openPicker(false);
         orderNo = newOrderNo();
         $("ono").textContent = orderNo;
+        committedOrderNo = "";
+        committedSig = "";
+        committedMeta = "";
         msg("");
         $("waRow").hidden = true;
         $("pic").hidden = true;
@@ -2245,16 +2275,25 @@
         calc();
       });
 
-      /* ----- persistence, cloud database (Firebase RTDB), navigation, reference lookup & stock ----- */
+      /* ----- persistence, Firebase Auth + RTDB, navigation, reference lookup & stock ----- */
       var INV_KEY = "jakeo_invoices_v1",
         STK_KEY = "jakeo_stock_v1",
-        PW_KEY = "jakeo_stock_pw_v1";
+        AUTH_KEY = "jakeo_auth_v1",
+        committedOrderNo = "",
+        committedSig = "",
+        committedMeta = "";
 
       function dbBase() {
         return String(SHOP.firebaseUrl || "").trim().replace(/\/+$/, "");
       }
+      function apiKey() {
+        return String(SHOP.firebaseApiKey || "").trim();
+      }
       function isCloud() {
         return /^https?:\/\//i.test(dbBase());
+      }
+      function isAuthEnabled() {
+        return isCloud() && Boolean(apiKey());
       }
       function fbKey(name) {
         return encodeURIComponent(String(name)).replace(/\./g, "%2E");
@@ -2277,33 +2316,6 @@
         $("syncText").textContent = text;
         $("syncRetry").hidden = !showRetry;
       }
-      function fbReq(path, opt) {
-        opt = opt || {};
-        var url = dbBase() + path + ".json";
-        return fetch(url, {
-          method: opt.method || "GET",
-          headers:
-            opt.headers ||
-            (opt.body !== undefined ? { "Content-Type": "application/json" } : {}),
-          body: opt.body !== undefined ? JSON.stringify(opt.body) : undefined,
-          cache: "no-store",
-        }).then(function (res) {
-          if (!res.ok) {
-            var err = new Error("Database error (" + res.status + ")");
-            err.status = res.status;
-            throw err;
-          }
-          return res.json();
-        });
-      }
-      function decodeStockMap(raw) {
-        var out = {};
-        if (!raw || typeof raw !== "object") return out;
-        Object.keys(raw).forEach(function (k) {
-          out[decodeFbKey(k)] = Math.max(0, Math.floor(Number(raw[k]) || 0));
-        });
-        return out;
-      }
 
       function readJSON(k, fb) {
         try {
@@ -2315,12 +2327,184 @@
       }
       function writeJSON(k, v) {
         try {
-          localStorage.setItem(k, JSON.stringify(v));
+          if (v === null) localStorage.removeItem(k);
+          else localStorage.setItem(k, JSON.stringify(v));
           return true;
         } catch (e) {
           return false;
         }
       }
+
+      var authState = readJSON(AUTH_KEY, null),
+        refreshPromise = null;
+
+      function isStaff() {
+        return Boolean(authState && authState.isStaff && authState.refreshToken);
+      }
+      function saveAuthState(s) {
+        authState = s;
+        writeJSON(AUTH_KEY, s);
+      }
+      function authErrMessage(code) {
+        var map = {
+          EMAIL_NOT_FOUND: "Incorrect email or password.",
+          INVALID_PASSWORD: "Incorrect email or password.",
+          INVALID_LOGIN_CREDENTIALS: "Incorrect email or password.",
+          INVALID_EMAIL: "Enter a valid email address.",
+          USER_DISABLED: "This staff account has been disabled.",
+          TOO_MANY_ATTEMPTS_TRY_LATER: "Too many failed attempts. Please try again later.",
+          WEAK_PASSWORD: "Password must be at least 6 characters.",
+          CREDENTIAL_TOO_OLD_LOGIN_AGAIN: "Please sign out and sign in again before changing your password.",
+          OPERATION_NOT_ALLOWED: "Enable Email/Password and Anonymous sign-in in Firebase Console.",
+          ADMIN_ONLY_OPERATION: "Enable Anonymous sign-in in Firebase Console.",
+        };
+        var clean = String(code || "").split(" ")[0];
+        return map[clean] || ("Authentication error: " + (code || "unknown error"));
+      }
+      function authPost(endpoint, payload) {
+        return fetch(
+          "https://identitytoolkit.googleapis.com/v1/" +
+            endpoint +
+            "?key=" +
+            encodeURIComponent(apiKey()),
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          },
+        ).then(function (res) {
+          return res.json().then(function (data) {
+            if (!res.ok) {
+              var code = data && data.error && data.error.message;
+              throw new Error(authErrMessage(code));
+            }
+            return data;
+          });
+        });
+      }
+      function signInAnon() {
+        return authPost("accounts:signUp", { returnSecureToken: true }).then(function (d) {
+          saveAuthState({
+            idToken: d.idToken,
+            refreshToken: d.refreshToken,
+            expiresAt: Date.now() + (Number(d.expiresIn || 3600) - 90) * 1000,
+            uid: d.localId || "",
+            email: "",
+            isStaff: false,
+          });
+          return authState.idToken;
+        });
+      }
+      function signInStaff(email, password) {
+        return authPost("accounts:signInWithPassword", {
+          email: email,
+          password: password,
+          returnSecureToken: true,
+        }).then(function (d) {
+          saveAuthState({
+            idToken: d.idToken,
+            refreshToken: d.refreshToken,
+            expiresAt: Date.now() + (Number(d.expiresIn || 3600) - 90) * 1000,
+            uid: d.localId || "",
+            email: d.email || email,
+            isStaff: true,
+          });
+          return authState;
+        });
+      }
+      function refreshIdToken() {
+        if (refreshPromise) return refreshPromise;
+        if (!authState || !authState.refreshToken) {
+          return signInAnon();
+        }
+        var wasStaff = isStaff(),
+          prevEmail = authState.email || "";
+        refreshPromise = fetch(
+          "https://securetoken.googleapis.com/v1/token?key=" +
+            encodeURIComponent(apiKey()),
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body:
+              "grant_type=refresh_token&refresh_token=" +
+              encodeURIComponent(authState.refreshToken),
+          },
+        )
+          .then(function (res) {
+            return res.json().then(function (d) {
+              if (!res.ok || !d.id_token) {
+                throw new Error("Session expired");
+              }
+              saveAuthState({
+                idToken: d.id_token,
+                refreshToken: d.refresh_token || authState.refreshToken,
+                expiresAt: Date.now() + (Number(d.expires_in || 3600) - 90) * 1000,
+                uid: d.user_id || authState.uid || "",
+                email: prevEmail,
+                isStaff: wasStaff,
+              });
+              refreshPromise = null;
+              return authState.idToken;
+            });
+          })
+          .catch(function () {
+            refreshPromise = null;
+            saveAuthState(null);
+            syncAuthGates();
+            return signInAnon();
+          });
+        return refreshPromise;
+      }
+      function ensureAuthToken() {
+        if (!isAuthEnabled()) return Promise.resolve("");
+        if (authState && authState.idToken && Date.now() < (authState.expiresAt || 0)) {
+          return Promise.resolve(authState.idToken);
+        }
+        if (authState && authState.refreshToken) {
+          return refreshIdToken();
+        }
+        return signInAnon();
+      }
+
+      function fbReq(path, opt, retried) {
+        opt = opt || {};
+        return ensureAuthToken().then(function (tok) {
+          var url =
+            dbBase() +
+            path +
+            ".json" +
+            (tok ? "?auth=" + encodeURIComponent(tok) : "");
+          return fetch(url, {
+            method: opt.method || "GET",
+            headers:
+              opt.headers ||
+              (opt.body !== undefined ? { "Content-Type": "application/json" } : {}),
+            body: opt.body !== undefined ? JSON.stringify(opt.body) : undefined,
+            cache: "no-store",
+          }).then(function (res) {
+            if (res.status === 401 && tok && !retried) {
+              return refreshIdToken().then(function () {
+                return fbReq(path, opt, true);
+              });
+            }
+            if (!res.ok) {
+              var err = new Error("Database error (" + res.status + ")");
+              err.status = res.status;
+              throw err;
+            }
+            return res.json();
+          });
+        });
+      }
+      function decodeStockMap(raw) {
+        var out = {};
+        if (!raw || typeof raw !== "object") return out;
+        Object.keys(raw).forEach(function (k) {
+          out[decodeFbKey(k)] = Math.max(0, Math.floor(Number(raw[k]) || 0));
+        });
+        return out;
+      }
+
       function loadInvoices() {
         var d = readJSON(INV_KEY, {});
         return d && typeof d === "object" ? d : {};
@@ -2335,22 +2519,6 @@
       function saveStock(d) {
         return writeJSON(STK_KEY, d);
       }
-      function getStockPw() {
-        try {
-          var p = localStorage.getItem(PW_KEY);
-          return p ? p : SHOP.stockPass;
-        } catch (e) {
-          return SHOP.stockPass;
-        }
-      }
-      function setStockPw(p) {
-        try {
-          localStorage.setItem(PW_KEY, p);
-          return true;
-        } catch (e) {
-          return false;
-        }
-      }
 
       function buildInvoiceRecord(o) {
         return {
@@ -2364,6 +2532,7 @@
             return { q: x.q, d: x.d, r: x.r, a: x.a };
           }),
           total: o.total,
+          uid: (authState && authState.uid) || "",
           savedAt: new Date().toISOString(),
         };
       }
@@ -2396,7 +2565,7 @@
       function refreshCloudStock() {
         if (!isCloud()) {
           setSyncBar(
-            "Local device only — paste your Firebase Realtime Database URL into SHOP.firebaseUrl in index.html to sync across devices.",
+            "Local device only — add your Firebase URL in index.html to sync across devices.",
             "",
             false,
           );
@@ -2409,14 +2578,20 @@
             saveStock(stock);
             renderStock();
             syncInvoiceStock();
-            setSyncBar("Cloud database connected", "ok", true);
+            setSyncBar(
+              isStaff()
+                ? "Cloud database connected (Staff: " + (authState.email || "signed in") + ")"
+                : "Cloud database connected",
+              "ok",
+              true,
+            );
             return stock;
           },
           function (err) {
             setSyncBar(
               "Could not reach cloud database (" +
-              ((err && err.message) || "network error") +
-              ").",
+                ((err && err.message) || "network error") +
+                ").",
               "bad",
               true,
             );
@@ -2433,70 +2608,97 @@
           recordInvoiceAndDeductStockLocal(o);
           return Promise.resolve();
         }
-        return Promise.all([
-          fbReq("/stock"),
-          fbReq("/invoices/" + encodeURIComponent(o.no)),
-        ]).then(function (res) {
-          var stock = decodeStockMap(res[0]),
-            prev = res[1];
-          saveStock(stock);
-          var working = {};
-          Object.keys(stock).forEach(function (k) {
-            working[k] = stock[k];
-          });
-          if (prev && Array.isArray(prev.items)) {
-            prev.items.forEach(function (x) {
-              working[x.d] = Math.max(
-                0,
-                Number(working[x.d] || 0) + Number(x.q || 0),
+        var sig = JSON.stringify({ no: o.no, items: o.items }),
+          metaSig = JSON.stringify({ name: o.name, phone: o.phone, pay: o.pay });
+        if (committedOrderNo === o.no) {
+          if (committedSig === sig && (committedMeta === metaSig || !isStaff())) {
+            return Promise.resolve();
+          }
+          if (!isStaff()) {
+            orderNo = newOrderNo();
+            $("ono").textContent = orderNo;
+            o.no = orderNo;
+            $("wa").href = waUrl();
+            sig = JSON.stringify({ no: o.no, items: o.items });
+          }
+        }
+        return ensureAuthToken().then(function () {
+          var prevReq = isStaff()
+            ? fbReq("/invoices/" + encodeURIComponent(o.no)).catch(function () {
+                return null;
+              })
+            : Promise.resolve(null);
+          return Promise.all([fbReq("/stock"), prevReq]).then(function (res) {
+            var stock = decodeStockMap(res[0]),
+              prev = res[1];
+            saveStock(stock);
+            var working = {};
+            Object.keys(stock).forEach(function (k) {
+              working[k] = stock[k];
+            });
+            if (prev && Array.isArray(prev.items)) {
+              prev.items.forEach(function (x) {
+                working[x.d] = Math.max(
+                  0,
+                  Number(working[x.d] || 0) + Number(x.q || 0),
+                );
+              });
+            }
+            for (var i = 0; i < o.items.length; i++) {
+              var it = o.items[i],
+                avail = Math.max(0, Math.floor(Number(working[it.d] || 0)));
+              if (avail <= 0) {
+                syncInvoiceStock();
+                throw new Error(it.d + " is out of stock and cannot be purchased.");
+              }
+              if (it.q > avail) {
+                syncInvoiceStock();
+                throw new Error(
+                  "Only " + avail + " carton(s) of " + it.d + " available in stock.",
+                );
+              }
+            }
+            var patch = {};
+            if (prev && Array.isArray(prev.items)) {
+              prev.items.forEach(function (x) {
+                patch[fbKey(x.d)] = working[x.d];
+              });
+            }
+            o.items.forEach(function (x) {
+              var nextVal = Math.max(0, Number(working[x.d] || 0) - Number(x.q || 0));
+              working[x.d] = nextVal;
+              patch[fbKey(x.d)] = nextVal;
+            });
+            var invRec = buildInvoiceRecord(o);
+            return Promise.all([
+              fbReq("/stock", { method: "PATCH", body: patch }),
+              fbReq("/invoices/" + encodeURIComponent(o.no), {
+                method: "PUT",
+                body: invRec,
+              }),
+            ]).then(function () {
+              committedOrderNo = o.no;
+              committedSig = sig;
+              committedMeta = metaSig;
+              var invs = loadInvoices();
+              invs[o.no] = invRec;
+              saveInvoices(invs);
+              saveStock(working);
+              renderStock();
+              syncInvoiceStock();
+              setSyncBar(
+                isStaff()
+                  ? "Cloud database connected (Staff: " + (authState.email || "signed in") + ")"
+                  : "Cloud database connected",
+                "ok",
+                true,
               );
             });
-          }
-          for (var i = 0; i < o.items.length; i++) {
-            var it = o.items[i],
-              avail = Math.max(0, Math.floor(Number(working[it.d] || 0)));
-            if (avail <= 0) {
-              syncInvoiceStock();
-              throw new Error(it.d + " is out of stock and cannot be purchased.");
-            }
-            if (it.q > avail) {
-              syncInvoiceStock();
-              throw new Error(
-                "Only " + avail + " carton(s) of " + it.d + " available in stock.",
-              );
-            }
-          }
-          var patch = {};
-          if (prev && Array.isArray(prev.items)) {
-            prev.items.forEach(function (x) {
-              patch[fbKey(x.d)] = working[x.d];
-            });
-          }
-          o.items.forEach(function (x) {
-            var nextVal = Math.max(0, Number(working[x.d] || 0) - Number(x.q || 0));
-            working[x.d] = nextVal;
-            patch[fbKey(x.d)] = nextVal;
-          });
-          var invRec = buildInvoiceRecord(o);
-          return Promise.all([
-            fbReq("/stock", { method: "PATCH", body: patch }),
-            fbReq("/invoices/" + encodeURIComponent(o.no), {
-              method: "PUT",
-              body: invRec,
-            }),
-          ]).then(function () {
-            var invs = loadInvoices();
-            invs[o.no] = invRec;
-            saveInvoices(invs);
-            saveStock(working);
-            renderStock();
-            syncInvoiceStock();
-            setSyncBar("Cloud database connected", "ok", true);
           });
         });
       }
 
-      /* ----- navigation ----- */
+      /* ----- navigation & shared staff auth gates ----- */
       var navBtns = document.querySelectorAll(".nav-btn"),
         pages = {
           invoice: $("page-invoice"),
@@ -2504,6 +2706,39 @@
           stock: $("page-stock"),
         },
         stockUnlocked = false;
+
+      function syncAuthGates() {
+        var unlocked = !isAuthEnabled() || isStaff();
+        stockUnlocked = unlocked;
+        $("lookupGate").hidden = unlocked;
+        $("lookupPanel").hidden = !unlocked;
+        $("stockGate").hidden = unlocked;
+        $("stockPanel").hidden = !unlocked;
+        $("lookupLock").hidden = !isAuthEnabled();
+        $("stockLock").hidden = !isAuthEnabled();
+        $("stockTogglePw").hidden = !isAuthEnabled();
+        if (unlocked && isStaff()) {
+          $("lookupStaffInfo").textContent = "Staff: " + (authState.email || "signed in");
+        } else {
+          $("lookupStaffInfo").textContent = "";
+          $("lookupResult").hidden = true;
+          $("stockPwForm").hidden = true;
+        }
+      }
+
+      function signOutStaff() {
+        saveAuthState(null);
+        syncAuthGates();
+        lookupMsg("");
+        stockMsg("");
+        stockAuthMsg("");
+        lookupAuthMsg("");
+        if (isAuthEnabled()) {
+          signInAnon()
+            .then(refreshCloudStock)
+            .catch(function () {});
+        }
+      }
 
       function showPage(name, skipHash) {
         if (!pages[name]) name = "invoice";
@@ -2518,6 +2753,7 @@
           }
         });
         openPicker(false);
+        syncAuthGates();
         if (name === "invoice") {
           syncInvoiceStock();
           if (isCloud()) refreshCloudStock();
@@ -2548,6 +2784,11 @@
 
       /* ----- invoice reference lookup ----- */
       var currentLookupInv = null;
+      function lookupAuthMsg(t, k) {
+        var m = $("lookupAuthMsg");
+        m.textContent = t || "";
+        m.className = "msg" + (k ? " " + k : "");
+      }
       function lookupMsg(t, k) {
         var m = $("lookupMsg");
         m.textContent = t || "";
@@ -2593,6 +2834,36 @@
         }
         return found;
       }
+      $("lookupShowPass").addEventListener("change", function () {
+        $("lookupPassInput").type = $("lookupShowPass").checked ? "text" : "password";
+      });
+      $("lookupAuthForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var email = $("lookupEmailInput").value.trim(),
+          pw = $("lookupPassInput").value,
+          btn = $("lookupAuthForm").querySelector("button[type='submit']");
+        if (!email || !pw) {
+          lookupAuthMsg("Enter your staff email and password.", "bad");
+          return;
+        }
+        btn.disabled = true;
+        lookupAuthMsg("Signing in…", "good");
+        signInStaff(email, pw).then(
+          function () {
+            btn.disabled = false;
+            $("lookupPassInput").value = "";
+            lookupAuthMsg("");
+            syncAuthGates();
+            renderStock();
+            refreshCloudStock();
+          },
+          function (err) {
+            btn.disabled = false;
+            lookupAuthMsg((err && err.message) || "Sign-in failed.", "bad");
+          },
+        );
+      });
+      $("lookupLock").addEventListener("click", signOutStaff);
       $("lookupForm").addEventListener("submit", function (e) {
         e.preventDefault();
         var q = $("lookupInput").value.trim().toUpperCase();
@@ -2635,8 +2906,13 @@
             lookupMsg("Invoice found for " + found.no + ".", "good");
             renderLookup(found);
           },
-          function () {
+          function (err) {
             btn.disabled = false;
+            if (err && err.status === 401) {
+              lookupMsg("Staff sign-in required to check invoices.", "bad");
+              signOutStaff();
+              return;
+            }
             var cached = findLocalInvoice(q);
             if (cached) {
               lookupMsg(
@@ -2713,11 +2989,19 @@
               "Saved to database (" + productName + ": " + val + " cartons).",
               "good",
             );
-            setSyncBar("Cloud database connected", "ok", true);
+            setSyncBar(
+              isStaff()
+                ? "Cloud database connected (Staff: " + (authState.email || "signed in") + ")"
+                : "Cloud database connected",
+              "ok",
+              true,
+            );
           },
-          function () {
+          function (err) {
             stockMsg(
-              "Saved locally, but failed to reach cloud database. Check connection.",
+              err && err.status === 401
+                ? "Permission denied — please sign in with your staff account."
+                : "Saved locally, but failed to reach cloud database. Check connection.",
               "bad",
             );
           },
@@ -2803,49 +3087,31 @@
       });
       $("stockAuthForm").addEventListener("submit", function (e) {
         e.preventDefault();
-        var entered = $("stockPassInput").value;
-        function finishAuth(expected) {
-          if (entered === expected) {
-            stockUnlocked = true;
-            $("stockPassInput").value = "";
-            stockAuthMsg("");
-            $("stockGate").hidden = true;
-            $("stockPanel").hidden = false;
-            renderStock();
-            if (isCloud()) refreshCloudStock();
-          } else {
-            stockAuthMsg("Incorrect password. Please try again.", "bad");
-          }
-        }
-        if (!isCloud()) {
-          finishAuth(getStockPw());
+        var email = $("stockEmailInput").value.trim(),
+          pw = $("stockPassInput").value,
+          btn = $("stockAuthForm").querySelector("button[type='submit']");
+        if (!email || !pw) {
+          stockAuthMsg("Enter your staff email and password.", "bad");
           return;
         }
-        var btn = $("stockAuthForm").querySelector("button[type='submit']");
         btn.disabled = true;
-        stockAuthMsg("Checking password…", "good");
-        fbReq("/settings/stockPass").then(
-          function (cloudPw) {
-            btn.disabled = false;
-            var expected =
-              cloudPw && typeof cloudPw === "string" ? cloudPw : SHOP.stockPass;
-            setStockPw(expected);
-            finishAuth(expected);
-          },
+        stockAuthMsg("Signing in…", "good");
+        signInStaff(email, pw).then(
           function () {
             btn.disabled = false;
-            finishAuth(getStockPw());
+            $("stockPassInput").value = "";
+            stockAuthMsg("");
+            syncAuthGates();
+            renderStock();
+            refreshCloudStock();
+          },
+          function (err) {
+            btn.disabled = false;
+            stockAuthMsg((err && err.message) || "Sign-in failed.", "bad");
           },
         );
       });
-      $("stockLock").addEventListener("click", function () {
-        stockUnlocked = false;
-        $("stockPanel").hidden = true;
-        $("stockPwForm").hidden = true;
-        $("stockGate").hidden = false;
-        stockMsg("");
-        stockAuthMsg("");
-      });
+      $("stockLock").addEventListener("click", signOutStaff);
       $("stockTogglePw").addEventListener("click", function () {
         $("stockPwForm").hidden = !$("stockPwForm").hidden;
         if (!$("stockPwForm").hidden) $("stockNewPw").focus();
@@ -2859,38 +3125,48 @@
         e.preventDefault();
         var np = $("stockNewPw").value,
           cp = $("stockConfirmPw").value;
-        if (np.length < 4) {
-          stockMsg("Password must be at least 4 characters.", "bad");
+        if (np.length < 6) {
+          stockMsg("Password must be at least 6 characters.", "bad");
           return;
         }
         if (np !== cp) {
           stockMsg("Passwords do not match.", "bad");
           return;
         }
-        setStockPw(np);
-        $("stockNewPw").value = "";
-        $("stockConfirmPw").value = "";
-        $("stockPwForm").hidden = true;
-        if (!isCloud()) {
-          stockMsg("Stock page password updated.", "good");
-          return;
-        }
-        stockMsg("Updating password in cloud database…", "good");
-        fbReq("/settings/stockPass", { method: "PUT", body: np }).then(
-          function () {
-            stockMsg("Stock page password updated across all devices.", "good");
-          },
-          function () {
-            stockMsg(
-              "Password saved locally, but failed to update cloud database.",
-              "bad",
-            );
-          },
-        );
+        stockMsg("Updating staff password…", "good");
+        ensureAuthToken()
+          .then(function (tok) {
+            return authPost("accounts:update", {
+              idToken: tok,
+              password: np,
+              returnSecureToken: true,
+            });
+          })
+          .then(
+            function (d) {
+              saveAuthState({
+                idToken: d.idToken,
+                refreshToken: d.refreshToken || authState.refreshToken,
+                expiresAt: Date.now() + (Number(d.expiresIn || 3600) - 90) * 1000,
+                uid: d.localId || authState.uid || "",
+                email: d.email || authState.email || "",
+                isStaff: true,
+              });
+              $("stockNewPw").value = "";
+              $("stockConfirmPw").value = "";
+              $("stockPwForm").hidden = true;
+              stockMsg("Staff password updated.", "good");
+            },
+            function (err) {
+              stockMsg((err && err.message) || "Could not update password.", "bad");
+            },
+          );
       });
 
       window.addEventListener("storage", function (e) {
-        if (e.key === STK_KEY || e.key === INV_KEY) {
+        if (e.key === STK_KEY || e.key === INV_KEY || e.key === AUTH_KEY) {
+          if (e.key === AUTH_KEY) authState = readJSON(AUTH_KEY, null);
+          syncAuthGates();
           syncInvoiceStock();
           if (stockUnlocked) renderStock();
         }
@@ -2898,6 +3174,7 @@
 
       orderNo = newOrderNo();
       $("ono").textContent = orderNo;
+      syncAuthGates();
       syncInvoiceStock();
       calc();
       showPage((location.hash || "").replace("#", ""), true);
